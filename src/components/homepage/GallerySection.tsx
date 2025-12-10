@@ -78,35 +78,42 @@ export default function GallerySection() {
           {displayedgalleryImages.map((src, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: i * 0.15 }}
-              whileHover={{
+              initial={isMobile ? {} : { opacity: 0, y: 50 }}
+              whileInView={isMobile ? {} : { opacity: 1, y: 0 }}
+              transition={isMobile ? {} : { duration: 0.8, delay: i * 0.15 }}
+              whileHover={isMobile ? {} : {
                 scale: 1.05,
                 boxShadow: "0 0 50px rgba(56,189,248,0.4)",
               }}
               className="relative overflow-hidden rounded-3xl 
-                         shadow-[0_0_40px_rgba(56,189,248,0.25)] 
-                         group cursor-pointer bg-white/5 dark:bg-black/40 backdrop-blur-xl"
+                        shadow-[0_0_40px_rgba(56,189,248,0.25)] 
+                        group cursor-pointer bg-white/5 dark:bg-black/40 backdrop-blur-xl"
             >
               <motion.img
                 src={src}
                 loading="lazy"
                 decoding="async"
                 alt={`Gallery image ${i + 1}`}
-                className="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110 group-hover:brightness-110"
+                className={`w-full h-80 object-cover transition-transform duration-700 ${
+                  !isMobile ? "group-hover:scale-110 group-hover:brightness-110" : ""
+                }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 group-hover:opacity-30 transition-all" />
+              <div className={`absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 transition-all ${
+                !isMobile ? "group-hover:opacity-30" : ""
+              }`} />
 
               {/* ✨ أيقونة التألق */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileHover={{ opacity: 1, y: 0 }}
-                className="absolute bottom-5 right-5 text-blue-400 drop-shadow-lg"
-              >
-                <Sparkles size={28} />
-              </motion.div>
+              {!isMobile && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileHover={{ opacity: 1, y: 0 }}
+                  className="absolute bottom-5 right-5 text-blue-400 drop-shadow-lg"
+                >
+                  <Sparkles size={28} />
+                </motion.div>
+              )}
             </motion.div>
+
           ))}
         </div>
 

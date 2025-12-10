@@ -160,20 +160,25 @@ export default function RoomsSection() {
           {displayedRooms.map((r, i) => (
             <motion.div
               key={`${r.name}-${i}`}
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: i * 0.2 }}
-              whileHover={{ scale: 1.04 }}
+              initial={isMobile ? false : { opacity: 0, y: 80 }}
+              whileInView={isMobile ? {} : { opacity: 1, y: 0 }}
+              transition={isMobile ? {} : { duration: 1, delay: i * 0.2 }}
+              whileHover={isMobile ? {} : { scale: 1.04 }}
               className="relative overflow-hidden rounded-3xl shadow-[0_0_40px_rgba(59,130,246,0.25)] group cursor-pointer bg-white/5 dark:bg-black/40 backdrop-blur-xl"
             >
+
               {/* صورة */}
               <motion.img
                 src={r.img}
                 alt={r.name}
                 loading="lazy"
                 decoding="async"
-                className="h-96 w-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:brightness-110"
+                className={`h-96 w-full object-cover transition-transform duration-700 ${
+                  !isMobile ? "group-hover:scale-110 group-hover:brightness-110" : ""
+                }`}
               />
+
+
 
               {/* تدرج سفلي */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
@@ -198,9 +203,10 @@ export default function RoomsSection() {
                   {r.amenities.map((a, idx) => (
                     <motion.div
                       key={idx}
-                      whileHover={{ x: 4 }}
+                      whileHover={isMobile ? {} : { x: 4 }}
                       className="flex items-center gap-2 text-xs text-gray-300 dark:text-gray-200"
                     >
+
                       <span className="text-blue-400">{a.icon}</span>
                       {a.text}
                     </motion.div>
@@ -210,22 +216,24 @@ export default function RoomsSection() {
                 {/* السعر وزر العرض */}
                 <div className="flex items-center justify-between">
                   <motion.span
-                    whileHover={{
+                    whileHover={isMobile ? {} : {
                       scale: 1.1,
                       boxShadow: "0 0 25px rgba(255,215,0,0.8)",
                     }}
                     className="inline-block bg-gradient-to-r from-yellow-400 to-yellow-600 text-black 
-                               px-5 py-2 rounded-full text-sm font-semibold shadow-lg cursor-pointer"
+                              px-5 py-2 rounded-full text-sm font-semibold shadow-lg cursor-pointer"
                   >
+
                     {r.price}
                   </motion.span>
 
                   <motion.button
-                    whileHover={{ scale: 1.2 }}
+                    whileHover={isMobile ? {} : { scale: 1.2 }}
                     className="p-2 rounded-full bg-blue-500/40 hover:bg-blue-500/60 
-                               text-blue-200 backdrop-blur-md transition"
+                              text-blue-200 backdrop-blur-md transition"
                     onClick={() => setActiveRoom(r)}
                   >
+
                     <PlayCircle size={22} />
                   </motion.button>
                 </div>

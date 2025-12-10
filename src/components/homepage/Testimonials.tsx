@@ -40,12 +40,13 @@ const testimonials = [
 
 export default function Testimonials() {
   const [index, setIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
-    return () => clearInterval(interval);
+    const checkScreen = () => setIsMobile(window.innerWidth < 768);
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
   }, []);
 
   return (
@@ -57,8 +58,12 @@ export default function Testimonials() {
                  border-t border-gray-300/20 dark:border-blue-900/30"
     >
       {/* ✨ خلفيات مضيئة ناعمة */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_70%)] blur-[100px]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(56,189,248,0.12),transparent_70%)] blur-[120px]" />
+      {!isMobile && (
+        <>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_70%)] blur-[100px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(56,189,248,0.12),transparent_70%)] blur-[120px]" />
+        </>
+      )}
 
       <div className="relative z-10 max-w-6xl mx-auto text-center">
         {/* 🏨 العنوان */}
@@ -84,10 +89,10 @@ export default function Testimonials() {
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -40, scale: 0.95 }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
+              initial={isMobile ? {} : { opacity: 0, y: 40, scale: 0.95 }}
+              animate={isMobile ? {} : { opacity: 1, y: 0, scale: 1 }}
+              exit={isMobile ? {} : { opacity: 0, y: -40, scale: 0.95 }}
+              transition={isMobile ? {} : { duration: 0.7, ease: "easeInOut" }}
               className="relative bg-white/60 dark:bg-white/5 backdrop-blur-2xl 
                          rounded-3xl border border-blue-400/20 
                          shadow-[0_0_40px_rgba(59,130,246,0.15)] 

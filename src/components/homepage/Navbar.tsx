@@ -53,11 +53,17 @@ export default function Navbar({
   const [langOpen, setLangOpen] = useState(false);
   const location = useLocation();
   const drawerRef = useRef<HTMLDivElement | null>(null);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const check = () => setIsMobile(window.innerWidth < 768);
+
+    check(); // أول مرة
+
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
   }, []);
 
   // close drawer when route changes
@@ -86,9 +92,9 @@ export default function Navbar({
     <>
       {/* Header (Desktop preserved style) */}
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: "easeOut" }}
+        initial={isMobile ? false : { y: -80, opacity: 0 }}
+        animate={isMobile ? false : { y: 0, opacity: 1 }}
+        transition={isMobile ? {} : { duration: 0.9, ease: "easeOut" }}
         className={`fixed w-full z-50 backdrop-blur-3xl transition-all duration-700 ${
           scrolled
             ? "bg-white/10 dark:bg-black/50 border-b border-blue-500/30 shadow-[0_0_35px_rgba(0,150,255,0.2)]"
@@ -241,7 +247,7 @@ export default function Navbar({
         {drawerOpen && (
           <>
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={isMobile ? false : { opacity: 0 }}
               animate={{ opacity: 0.55 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}

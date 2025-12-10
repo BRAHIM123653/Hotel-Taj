@@ -69,30 +69,15 @@ function AppContent({ darkMode, setDarkMode }: any) {
   const client = storedClient ? JSON.parse(storedClient) : null;
 
   useEffect(() => {
-    const componentsToLoad = [
-      import("./components/homepage/Hero"),
-      import("./components/homepage/RoomsSection"),
-      import("./components/homepage/RestaurantSection"),
-      import("./components/homepage/SpaSection"),
-      import("./components/homepage/GallerySection"),
-      import("./components/homepage/OffersSection"),
-      import("./components/homepage/QuestionsSection"),
-      import("./components/homepage/Testimonials"),
-      import("./components/RoomsPage/RoomsPage"),
-      import("./components/ExploreMorePage"),
-    ];
+    const timer = setTimeout(() => setLoading(false), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
-    Promise.all(componentsToLoad).finally(() => {
-      setTimeout(() => setLoading(false), 3000);
-    });
-  }, [location.pathname]);
 
   if (loading) {
     return (
       <div className="fixed top-0 left-0 w-screen h-screen flex items-center justify-center bg-[#f9f8f7] z-50">
-        <div className="w-40 h-40">
-          <Lottie animationData={loadingAnimation} loop autoplay />
-        </div>
+        <div className="animate-spin w-14 h-14 border-4 border-gray-300 border-t-blue-500 rounded-full"></div>
       </div>
     );
   }

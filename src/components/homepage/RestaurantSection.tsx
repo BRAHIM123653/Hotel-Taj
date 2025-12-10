@@ -151,11 +151,10 @@ function RestaurantSection() {
                 alt={dish.name}
                 loading="lazy"
                 decoding="async"
-                className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-110 group-hover:brightness-110 rounded-xl"
-              />
-
-
-
+                className={`w-full aspect-[4/3] object-cover transition-transform duration-700 rounded-xl ${
+                  !isMobile ? "group-hover:scale-110 group-hover:brightness-110" : ""
+                }`}
+              />    
 
               {/* تدرج التعتيم */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
