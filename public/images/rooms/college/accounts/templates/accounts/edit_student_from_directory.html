@@ -1,0 +1,155 @@
+<style>
+  form {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  }
+  form p {
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: #333;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+  }
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+  }
+  input[type="text"]:focus,
+  select:focus {
+    border-color: #2e86de;
+    outline: none;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button.save-btn {
+    background-color: #27ae60;
+    color: white;
+  }
+  button.save-btn:hover {
+    background-color: #219150;
+  }
+  button.report-btn {
+    background-color: #e74c3c;
+    color: white;
+    margin-left: 10px;
+  }
+  button.report-btn:hover {
+    background-color: #c0392b;
+  }
+</style>
+
+<form method="POST" id="editGradeForm">
+  {% csrf_token %}
+  <p>الرقم: {{ student.student_number }}</p>
+  <p>الاسم: {{ student.name }} {{ student.second_name }}</p>
+
+  <label for="exam_type">نوع الدورة:</label>
+  <select id="exam_type" name="exam_type" onchange="toggleExamFields()">
+    <option value="normal">الدورة العادية</option>
+    <option value="resit">الدورة الاستدراكية</option>
+  </select>
+
+  <div id="normal_fields">
+    <label for="points">النقطة:</label>
+    <input type="text" id="points" name="points" value="{{ grade.points }}" />
+
+    <label for="comments">الملاحظة:</label>
+    <input
+      type="text"
+      id="comments"
+      name="comments"
+      value="{{ grade.comments }}"
+    />
+  </div>
+
+  <div id="resit_fields" style="display: none">
+    <label for="resit_grade">نقطة الدورة الاستدراكية:</label>
+    <input
+      type="text"
+      id="resit_grade"
+      name="resit_grade"
+      value="{{ grade.resit_grade }}"
+    />
+
+    <label for="comments_resit">ملاحظة الدورة الاستدراكية:</label>
+    <input
+      type="text"
+      id="comments_resit"
+      name="comments_resit"
+      value="{{ grade.comments_resit }}"
+    />
+  </div>
+
+  <div style="margin-top: 25px">
+    <button type="submit" class="save-btn">حفظ</button>
+    <button
+      type="button"
+      class="report-btn"
+      onclick="reportStudent('{{ student.student_number }}')"
+    >
+      إبلاغ
+    </button>
+  </div>
+</form>
+
+<script>
+  function toggleExamFields() {
+    const examType = document.getElementById("exam_type").value;
+    const normalFields = document.getElementById("normal_fields");
+    const resitFields = document.getElementById("resit_fields");
+
+    if (examType === "resit") {
+      normalFields.style.display = "none";
+      resitFields.style.display = "block";
+    } else {
+      normalFields.style.display = "block";
+      resitFields.style.display = "none";
+    }
+  }
+
+  function reportStudent(studentNumber) {
+    if (confirm(`هل تريد إرسال إبلاغ للطالب رقم ${studentNumber}؟`)) {
+      fetch(`/report_student/${studentNumber}/`, {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": "{{ csrf_token }}",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ student_number: studentNumber }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          alert(data.message || "تم الإبلاغ بنجاح");
+        })
+        .catch(() => {
+          alert("حدث خطأ أثناء الإبلاغ");
+        });
+    }
+  }
+
+  // لجعل النوع المختار يظهر الحقول المناسبة مباشرة بعد تحميل الصفحة
+  window.onload = toggleExamFields;
+</script>

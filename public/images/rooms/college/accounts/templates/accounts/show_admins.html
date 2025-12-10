@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>قائمة الإداريين</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background: #f0f2f5;
+        padding: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      }
+      th,
+      td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+        vertical-align: middle;
+      }
+      th {
+        background-color: #007bff;
+        color: white;
+      }
+      tr:hover {
+        background-color: #f1f1f1;
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      a.back-button {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+      a.back-button:hover {
+        background-color: #0056b3;
+      }
+
+      /* أيقونة المزيد */
+      .more-btn {
+        cursor: pointer;
+        font-size: 20px;
+        color: #007bff;
+        border: none;
+        background: none;
+      }
+
+      /* تفاصيل الإداري - مخفية افتراضياً */
+      .details-row {
+        display: none;
+        background-color: #fafafa;
+      }
+      .details-row td {
+        text-align: right;
+        padding: 15px;
+        border-top: none;
+      }
+      /* أزرار تعديل وحذف */
+      .action-btn {
+        padding: 5px 12px;
+        margin: 0 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+      }
+      .edit-btn {
+        background-color: #28a745;
+      }
+      .delete-btn {
+        background-color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>قائمة الإداريين</h2>
+    <a href="{% url 'add_admin' %}" class="back-button"
+      >⬅️ العودة لإضافة إداري</a
+    >
+    <table>
+      <thead>
+        <tr>
+          <th>الاسم</th>
+          <th>البريد الإلكتروني</th>
+          <th>رقم الهاتف</th>
+          <th>القسم</th>
+          <th>الدور الوظيفي</th>
+          <th>الحالة</th>
+          <th>المزيد</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for admin in admins %}
+        <tr>
+          <td>{{ admin.name }} {{ admin.second_name }}</td>
+          <td>{{ admin.email }}</td>
+          <td>{{ admin.phone }}</td>
+          <td>{{ admin.department }}</td>
+          <td>{{ admin.role }}</td>
+          <td>{{ admin.account_status }}</td>
+          <td>
+            <button
+              class="more-btn"
+              onclick="toggleDetails('details-{{ forloop.counter }}')"
+            >
+              ⋮
+            </button>
+          </td>
+        </tr>
+        <tr id="details-{{ forloop.counter }}" class="details-row">
+          <td colspan="7">
+            <strong>الجنس:</strong> {{ admin.gender }} <br />
+            <strong>تاريخ الميلاد:</strong> {{ admin.birth_date }} <br />
+            <strong>العنوان:</strong> {{ admin.address }} <br />
+            <strong>تاريخ التوظيف:</strong> {{ admin.hire_date }} <br />
+            <strong>الجنسية:</strong> {{ admin.nationality }} <br />
+            <strong>الحالة الاجتماعية:</strong> {{ admin.marital_status }}
+            <br />
+            <strong>المستوى التعليمي:</strong> {{ admin.education_level }}
+            <br />
+            <strong>نوع التوظيف:</strong> {{ admin.employment_type }} <br />
+            <strong>آخر تسجيل دخول:</strong> {{ admin.last_login|default:"-" }}
+            <br />
+            <strong>تاريخ الإنشاء:</strong> {{ admin.created_at }} <br />
+            <strong>آخر تعديل:</strong> {{ admin.updated_at }} <br />
+            <strong>ملاحظات إدارية:</strong> {{ admin.admin_notes|default:"-" }}
+            <br />
+            <strong>الصلاحيات:</strong> {{ admin.permissions|default:"-" }}
+            <br />
+            <div style="margin-top: 10px">
+              <a href="{% url 'edit_admin' admin.id %}">
+                <button class="action-btn edit-btn">تعديل</button>
+              </a>
+              <a
+                href="{% url 'delete_admin' admin.id %}"
+                onclick="return confirm('هل أنت متأكد من الحذف؟');"
+              >
+                <button class="action-btn delete-btn">حذف</button>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7">لا يوجد إداريون بعد.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <script>
+      function toggleDetails(id) {
+        const row = document.getElementById(id);
+        if (row.style.display === "table-row") {
+          row.style.display = "none";
+        } else {
+          row.style.display = "table-row";
+        }
+      }
+    </script>
+  </body>
+</html>

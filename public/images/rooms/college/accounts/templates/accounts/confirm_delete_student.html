@@ -1,0 +1,9 @@
+<h3>
+  هل أنت متأكد أنك تريد حذف الطالب {{ student.name }} {{ student.second_name }}؟
+</h3>
+
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">نعم، احذف</button>
+  <a href="{% url 'students_directory' %}">إلغاء</a>
+</form>

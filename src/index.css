@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+
+/* ========================================= */
+/*       ADVANCED GLOBAL BACKGROUND MODES    */
+/* ========================================= */
+
+/* Light: subtle gradient + noise */
+[data-bg-mode="light"] {
+  --bg: linear-gradient(120deg, #f5f7fa, #e0e7ff);
+  background: var(--bg);
+  position: relative;
+}
+
+[data-bg-mode="light"]::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="100" fill="rgba(255,255,255,0.05)"/></svg>') repeat;
+  pointer-events: none;
+}
+
+/* Dark: subtle animated gradient */
+[data-bg-mode="dark"] {
+  --bg: #0a0f1d;
+  background: linear-gradient(120deg, #0a0f1d, #05080f);
+  animation: darkGradient 15s ease-in-out infinite alternate;
+}
+
+@keyframes darkGradient {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* Cyberpunk: neon animated gradient */
+[data-bg-mode="cyberpunk"] {
+  --bg: linear-gradient(135deg, #0a0028, #24004a, #ff0095, #00ffff);
+  background: var(--bg);
+  background-size: 400% 400%;
+  animation: cyberpunkShift 12s ease infinite;
+}
+
+@keyframes cyberpunkShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Luxury: dark gold shimmering gradient */
+[data-bg-mode="luxury"] {
+  --bg: linear-gradient(135deg, #1a1a1a, #000, #4a3f2f);
+  background: var(--bg);
+  background-size: 300% 300%;
+  animation: luxuryShift 20s ease infinite;
+}
+
+@keyframes luxuryShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Gradient: animated colorful blend */
+[data-bg-mode="gradient"] {
+  --bg: linear-gradient(135deg, #00aaff, #0044ff, #001133, #00ffcc);
+  background: var(--bg);
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite alternate;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Smooth transition for all modes */
+body {
+  transition: background 0.6s ease-in-out, color 0.6s ease-in-out;
+}
+
+
+/* عنصر للتحقق من الهاتف */
+#mobile-flag {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #mobile-flag {
+    display: block;
+  }
+}

@@ -1,0 +1,530 @@
+{% block content %}
+<h2 class="page-title">قائمة الأساتذة ومواد التدريس</h2>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Cairo&display=swap");
+
+  body {
+    font-family: "Cairo", sans-serif;
+    background: linear-gradient(135deg, #e0f0ff 0%, #f8faff 100%);
+    color: #222;
+    margin: 0;
+    padding: 0 20px 60px;
+  }
+  .page-title {
+    text-align: center;
+    color: #004a99;
+    margin: 50px 0 30px;
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-shadow: 0 2px 6px rgb(0 74 153 / 0.5);
+  }
+  .controls {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  #searchInput {
+    flex-grow: 1;
+    padding: 10px 16px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: 2px solid #00509e;
+    transition: border-color 0.3s ease;
+  }
+  #searchInput:focus {
+    outline: none;
+    border-color: #0077cc;
+  }
+  #filterSelect {
+    padding: 10px 16px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: 2px solid #00509e;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+  #filterSelect:hover,
+  #filterSelect:focus {
+    border-color: #0077cc;
+  }
+
+  .teachers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .teacher-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 35px;
+    box-shadow: 0 10px 25px rgb(0 80 158 / 0.2);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+    position: relative;
+  }
+  .teacher-card:hover {
+    box-shadow: 0 15px 40px rgb(0 80 158 / 0.3);
+    transform: translateY(-5px);
+  }
+  .teacher-name {
+    font-size: 2.1rem;
+    color: #00509e;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .teacher-info {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 30px;
+  }
+  .teacher-info a {
+    color: #0077cc;
+    text-decoration: none;
+  }
+  .teacher-info a:hover {
+    text-decoration: underline;
+  }
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: inset 0 0 12px #cce3ff;
+  }
+  .assignments-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+  .assignments-table thead tr {
+    background-color: #00509e;
+    color: white;
+    font-weight: 700;
+    border-radius: 12px;
+  }
+  .assignments-table th,
+  .assignments-table td {
+    padding: 14px 22px;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+  .assignments-table tbody tr {
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgb(0 80 158 / 0.12);
+    transition: background-color 0.3s ease;
+    cursor: default;
+  }
+  .assignments-table tbody tr:hover {
+    background-color: #e6f0ff;
+  }
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.15s ease;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+  .btn-edit {
+    background-color: #28a745;
+    color: white;
+  }
+  .btn-edit:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+  }
+  .btn-delete {
+    background-color: #dc3545;
+    color: white;
+  }
+  .btn-delete:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+  }
+  .no-assignments,
+  .no-teachers {
+    font-size: 1.3rem;
+    color: #666;
+    text-align: center;
+    margin: 30px 0;
+    font-style: italic;
+  }
+
+  /* مودال التعديل */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+  }
+  .modal-content {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px 35px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 12px 45px rgb(0 0 0 / 0.25);
+    position: relative;
+    font-size: 1.1rem;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: #00509e;
+    font-weight: 800;
+    text-align: center;
+  }
+  .close {
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.25s ease;
+  }
+  .close:hover {
+    color: #000;
+  }
+  form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #444;
+  }
+  form input[type="text"],
+  form input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    transition: border-color 0.3s ease;
+  }
+  form input[type="text"]:focus,
+  form input[type="number"]:focus {
+    outline: none;
+    border-color: #00509e;
+    box-shadow: 0 0 6px #00509eaa;
+  }
+  .btn-submit {
+    background-color: #00509e;
+    color: white;
+    width: 100%;
+    padding: 14px 0;
+    font-size: 1.3rem;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn-submit:hover {
+    background-color: #003f6b;
+    box-shadow: 0 0 12px #003f6bcc;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .teacher-card {
+      padding: 25px 20px;
+    }
+    .assignments-table {
+      min-width: 100%;
+      font-size: 1rem;
+    }
+    .modal-content {
+      padding: 25px 25px;
+    }
+    .controls {
+      flex-direction: column;
+      gap: 15px;
+      max-width: 100%;
+    }
+    #searchInput,
+    #filterSelect {
+      width: 100%;
+      font-size: 1.2rem;
+    }
+  }
+</style>
+
+{% if teachers %}
+<!-- بحث وتصنيف -->
+<div class="controls">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="ابحث عن أستاذ أو مادة..."
+    aria-label="بحث"
+  />
+  <select id="filterSelect" aria-label="تصفية حسب المادة">
+    <option value="">جميع المواد</option>
+    {% for subject in subjects %}
+    <option value="{{ subject|lower }}">{{ subject }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<div class="teachers-list" id="teachersList">
+  {% for teacher in teachers %}
+  <section
+    class="teacher-card"
+    data-teacher-name="{{ teacher.name }} {{ teacher.second_name }}"
+    data-assignments="{{ teacher.teachingassignment_set.all|join:' ' }}"
+  >
+    <header>
+      <h3 class="teacher-name">{{ teacher.name }} {{ teacher.second_name }}</h3>
+      <p class="teacher-info">
+        البريد الإلكتروني:
+        <a href="mailto:{{ teacher.email }}">{{ teacher.email }}</a> | معرف
+        المستخدم: <strong>{{ teacher.user_id }}</strong>
+      </p>
+    </header>
+
+    {% if teacher.teachingassignment_set.all %}
+    <div class="table-wrapper">
+      <table
+        class="assignments-table"
+        aria-label="جدول مواد الأستاذ {{ teacher.name }}"
+      >
+        <thead>
+          <tr>
+            <th>الفصل الدراسي</th>
+            <th>المسار</th>
+            <th>المادة</th>
+            <th>رمز المادة</th>
+            <th>السنة</th>
+            <th>الساعات المعتمدة</th>
+            <th>المجموعة</th>
+            <th>العمليات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for assignment in teacher.teachingassignment_set.all %}
+          <tr data-subject="{{ assignment.subject|lower }}">
+            <td>{{ assignment.semester|default:"غير محدد" }}</td>
+            <td>{{ assignment.track|default:"-" }}</td>
+            <td>{{ assignment.subject|default:"غير محدد" }}</td>
+            <td>{{ assignment.subject_code|default:"-" }}</td>
+            <td>{{ assignment.year|default:"غير محدد" }}</td>
+            <td>{{ assignment.credits|default:"0" }}</td>
+            <td>{{ assignment.group|default:"-" }}</td>
+            <td class="actions">
+              <button
+                class="btn btn-edit"
+                onclick="openEditModal({{ assignment.id }})"
+                title="تعديل"
+                aria-label="تعديل المادة {{ assignment.subject }}"
+              >
+                ✏️
+              </button>
+              <a
+                href="{% url 'delete_assignment' assignment.id %}"
+                class="btn btn-delete"
+                title="حذف"
+                onclick="return confirm('هل أنت متأكد من حذف هذه المادة؟');"
+                aria-label="حذف المادة {{ assignment.subject }}"
+                >🗑️</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="no-assignments">لا توجد مواد مسجلة لهذا الأستاذ.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<!-- مودال التعديل -->
+<div
+  id="editModal"
+  class="modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  aria-describedby="modalDesc"
+  style="display: none"
+>
+  <div class="modal-content">
+    <button class="close" aria-label="إغلاق" onclick="closeEditModal()">
+      &times;
+    </button>
+    <h3 id="modalTitle">تعديل المادة</h3>
+    <form id="editForm" method="post" action="">
+      {% csrf_token %}
+      <input type="hidden" name="assignment_id" id="assignment_id" />
+      <label for="semester">الفصل الدراسي:</label>
+      <input
+        type="text"
+        id="semester"
+        name="semester"
+        required
+        placeholder="مثال: الفصل الأول"
+        autocomplete="off"
+      />
+
+      <label for="track">المسار:</label>
+      <select id="track" name="track" required>
+        <option value="">-- اختر المسار --</option>
+        <option value="planning_path">تهيئة</option>
+        <option value="environment_path">بيئة</option>
+      </select>
+
+      <label for="subject">المادة:</label>
+      <input
+        type="text"
+        id="subject"
+        name="subject"
+        required
+        placeholder="اسم المادة"
+        autocomplete="off"
+      />
+
+      <label for="subject_code">رمز المادة:</label>
+      <input
+        type="text"
+        id="subject_code"
+        name="subject_code"
+        placeholder="مثال: MAT101"
+        autocomplete="off"
+      />
+
+      <label for="year">السنة:</label>
+      <input
+        type="number"
+        id="year"
+        name="year"
+        required
+        min="1900"
+        max="2100"
+      />
+
+      <label for="credits">الساعات المعتمدة:</label>
+      <input type="number" id="credits" name="credits" min="0" />
+
+      <label for="group">المجموعة:</label>
+      <input
+        type="text"
+        id="group"
+        name="group"
+        placeholder="مثال: A"
+        autocomplete="off"
+      />
+
+      <button type="submit" class="btn btn-submit">حفظ التعديلات</button>
+    </form>
+    <p id="modalDesc" style="font-size: 0.9rem; color: #555; margin-top: 8px">
+      يمكنك تعديل معلومات المادة وحفظها.
+    </p>
+  </div>
+</div>
+
+{% else %}
+<p class="no-teachers">لا يوجد أساتذة مسجلون.</p>
+{% endif %}
+
+<script>
+  // فتح وإغلاق المودال
+  function openEditModal(assignmentId) {
+    const modal = document.getElementById("editModal");
+    modal.style.display = "flex";
+
+    // تحديث action الخاص بالفورم
+    document.getElementById(
+      "editForm"
+    ).action = `/assignments/edit/${assignmentId}/`;
+
+    // جلب بيانات المادة من API JSON
+    fetch(`/api/assignment/${assignmentId}/`)
+      .then((res) => {
+        if (!res.ok) throw new Error("خطأ في تحميل البيانات");
+        return res.json();
+      })
+      .then((data) => {
+        document.getElementById("assignment_id").value = data.id;
+        document.getElementById("semester").value = data.semester || "";
+        document.getElementById("track").value = data.track || "";
+        document.getElementById("subject").value = data.subject || "";
+        document.getElementById("subject_code").value = data.subject_code || "";
+        document.getElementById("year").value = data.year || "";
+        document.getElementById("credits").value = data.credits || "";
+        document.getElementById("group").value = data.group || "";
+      })
+      .catch(() => alert("فشل تحميل بيانات المادة، حاول مرة أخرى."));
+  }
+  function closeEditModal() {
+    document.getElementById("editModal").style.display = "none";
+  }
+  window.onclick = function (event) {
+    const modal = document.getElementById("editModal");
+    if (event.target === modal) {
+      closeEditModal();
+    }
+  };
+
+  // بحث وتصنيف تفاعلي
+  const searchInput = document.getElementById("searchInput");
+  const filterSelect = document.getElementById("filterSelect");
+  const teachersList = document.getElementById("teachersList");
+
+  function filterTeachers() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const filterSubject = filterSelect.value.toLowerCase();
+
+    const teacherCards = teachersList.querySelectorAll(".teacher-card");
+    teacherCards.forEach((card) => {
+      const teacherName = card.dataset.teacherName.toLowerCase();
+      const assignmentsRows = card.querySelectorAll("tbody tr");
+      let matchesSearch = teacherName.includes(searchTerm);
+      let matchesFilter =
+        filterSubject === "" ||
+        Array.from(assignmentsRows).some(
+          (tr) => tr.dataset.subject === filterSubject
+        );
+
+      // أيضًا البحث داخل أسماء المواد
+      if (!matchesSearch) {
+        matchesSearch = Array.from(assignmentsRows).some((tr) =>
+          tr.dataset.subject.includes(searchTerm)
+        );
+      }
+
+      // إظهار أو إخفاء القسم حسب المطابقة
+      card.style.display = matchesSearch && matchesFilter ? "" : "none";
+    });
+  }
+
+  searchInput.addEventListener("input", filterTeachers);
+  filterSelect.addEventListener("change", filterTeachers);
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+/* MostSoldMeals.module.css */
+.wrap { padding: 1rem; }
+.header { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+.title { font-size: 1.5rem; font-weight: bold; }
+.subtitle { font-size: 1rem; color: #555; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 1rem; }
+.card { background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden; }
+.cardMedia { position: relative; }
+.mediaImg { width: 100%; height: 200px; object-fit: cover; display: block; }
+.ribbon { position: absolute; top: 10px; left: 10px; background: #ff6b6b; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; }
+.iconBtn { background: rgba(255,255,255,0.9); border: none; padding: 0.5rem; border-radius: 50%; cursor: pointer; }
+.cardBody { padding: 1rem; }
+.rowTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.mealName { font-weight: 600; }
+.price { font-weight: bold; color: #222; }
+.stars { display: flex; align-items: center; gap: 2px; }
+.star { color: #ffc107; }
+.starMuted { color: #ddd; }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.addBtn, .detailsBtn { padding: 0.5rem 1rem; border-radius: 6px; border: none; cursor: pointer; }
+.addBtn { background: #6366f1; color: #fff; }
+.detailsBtn { background: #e5e7eb; color: #111; }
+.cartIcon { margin-right: 0.5rem; }

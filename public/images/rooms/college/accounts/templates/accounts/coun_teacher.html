@@ -1,0 +1,2263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edu Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/coun.css' %}" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  </head>
+  <body data-page-group="group1">
+    <div class="container">
+      <!-- ✅ الشريط الجانبي -->
+      <div class="sidebar">
+        <div class="logo">
+          <img src="static/images/BFG.jpg" alt="Logo" />
+        </div>
+
+        <div class="selectorsCombined">
+          <div class="selectors default activeBar" id="dashboardButton">
+            <i class="fa-solid fa-table-cells-large dashboardIcon"></i>
+            <div>إستعمال الزمن</div>
+          </div>
+
+          <div class="selectors default" id="studentButton">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>الامتحانات</div>
+          </div>
+
+          <div class="selectors default" id="Class_statisticsButton">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <div>إحصائيات الفصل</div>
+          </div>
+
+          <div class="selectors default" id="Electronic_libraryButton">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>مكتبة إلكترونية</div>
+          </div>
+
+          <div class="selectors default" id="Excellence_achievementsButton">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>التميز والإنجازات</div>
+          </div>
+
+          <div class="selectors default" id="messages_inquiriesButton">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>رسائل واستفسارات الطلبة</div>
+          </div>
+
+          <div class="selectors default" id="Contact_managementButton">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div>تواصل مع الإدارة أو زملائك</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ محتوى الصفحة الرئيسي -->
+      <div class="body">
+        <div id="teacherSection" class="section active">
+          <!-- بحث الجدول -->
+          <div class="search-container">
+            <input type="text" id="search" placeholder="Search timetable" />
+          </div>
+
+          <!-- الجدول الأول: الجدول اليومي -->
+          <div class="timetable active" id="timetable">
+            <h3 class="semester-title">الفصل الثاني</h3>
+            <div class="time-navigation">
+              <span id="prevDay">&lt;</span>
+              <h2 id="todayDate">Monday, April 14, 2025</h2>
+              <!-- تم تغيير النص هنا -->
+              <span id="nextDay">&gt;</span>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>رقم القاعة</th>
+                  <th>المادة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="timetable active" id="timetable1">
+            <h3 class="semester-title">الفصل الرابع</h3>
+            <div class="time-navigation">
+              <span id="prevDay1">&lt;</span>
+              <h2 id="todayDate1"></h2>
+              <span id="nextDay1">&gt;</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>رقم القاعة</th>
+                  <th>المادة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="timetable active" id="timetable2">
+            <h3 class="semester-title">الفصل السادس - مسار البيئة</h3>
+            <div class="time-navigation">
+              <span id="prevDay2">&lt;</span>
+              <h2 id="todayDate2"></h2>
+              <span id="nextDay2">&gt;</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>رقم القاعة</th>
+                  <th>المادة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="timetable active" id="timetable3">
+            <h3 class="semester-title">الفصل الرابع - مسار البيئة</h3>
+            <div class="time-navigation">
+              <span id="prevDay3">&lt;</span>
+              <h2 id="todayDate3"></h2>
+              <span id="nextDay3">&gt;</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>رقم القاعة</th>
+                  <th>المادة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="classStatisticsSection" class="section hidden neo-section">
+          <h2 class="chart-title">📊 إحصائيات الفصل</h2>
+
+          <!-- اختيار الفصل -->
+          <div class="row mb-4 align-items-center">
+            <div class="col-auto">
+              <label for="semesterSelect" class="fw-bold">اختر الفصل:</label>
+              <select id="semesterSelect" class="form-select">
+                <option value="students_s1">الفصل الأول</option>
+                <option value="students_s2">الفصل الثاني</option>
+                <option value="students_s3">الفصل الثالث</option>
+                <option value="students_s4">الفصل الرابع</option>
+                <option value="students_st5">
+                  الفصل الخامس - مسار العلوم التقنية
+                </option>
+                <option value="students_sb5">الفصل الخامس - مسار البيئة</option>
+                <option value="students_st6">
+                  الفصل السادس - مسار العلوم التقنية
+                </option>
+                <option value="students_sb6">الفصل السادس - مسار البيئة</option>
+              </select>
+            </div>
+
+            <div class="col-auto">
+              <label for="chartTypeSelect" class="fw-bold"
+                >نوع الرسم البياني:</label
+              >
+              <select id="chartTypeSelect" class="form-select">
+                <option value="bar">عمودي</option>
+                <option value="pie">دائري</option>
+                <option value="line">خطي</option>
+              </select>
+            </div>
+
+            <div class="col-auto">
+              <label for="filterGender" class="fw-bold">فلتر حسب الجنس:</label>
+              <select id="filterGender" class="form-select">
+                <option value="all">الكل</option>
+                <option value="male">ذكور</option>
+                <option value="female">إناث</option>
+              </select>
+            </div>
+
+            <div class="col-auto">
+              <label for="filterSpecialization" class="fw-bold"
+                >فلتر حسب التخصص:</label
+              >
+              <select id="filterSpecialization" class="form-select">
+                <option value="all">الكل</option>
+                <option value="science">علوم</option>
+                <option value="tech">تقنية</option>
+                <option value="env">بيئة</option>
+                <!-- أضف تخصصات حسب بياناتك -->
+              </select>
+            </div>
+            <div class="col-auto">
+              <label for="filterSubject" class="fw-bold"
+                >فلتر حسب المادة:</label
+              >
+              <select id="filterSubject" class="form-select">
+                <option value="all">الكل</option>
+                <option value="DEM105">DEM105</option>
+                <option value="TOP102">TOP102</option>
+                <!-- أضف باقي المواد المتاحة هنا -->
+              </select>
+            </div>
+          </div>
+
+          <h3 id="classStatsSemesterTitle" class="semester-title mb-4"></h3>
+
+          <div class="row g-3 mb-4" id="infoCardsRow">
+            <div class="col-md-3">
+              <div class="info-card studentCard">
+                <div class="card-body text-center">
+                  <h6 class="card-title text-muted">عدد الطلاب</h6>
+                  <h3 id="totalStudents" class="card-number">--</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="info-card teacherCard">
+                <div class="card-body text-center">
+                  <h6 class="card-title text-muted">عدد الأساتذة</h6>
+                  <h3 id="totalProfessors" class="card-number">--</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="info-card courseCard">
+                <div class="card-body text-center">
+                  <h6 class="card-title text-muted">عدد الذكور</h6>
+                  <h3 id="maleCount" class="card-number">--</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="info-card examCard">
+                <div class="card-body text-center">
+                  <h6 class="card-title text-muted">عدد الإناث</h6>
+                  <h3 id="femaleCount" class="card-number">--</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-container row g-4">
+            <div class="chart-card col-md-6">
+              <h4>توزيع الدرجات</h4>
+              <canvas id="gradesChart"></canvas>
+              <p id="gradesSummary" class="mt-2 text-muted"></p>
+            </div>
+
+            <div class="chart-card col-md-6">
+              <h4>نسبة الحضور والغياب</h4>
+              <canvas id="attendanceChart"></canvas>
+            </div>
+
+            <div class="chart-card col-md-6">
+              <h4>توزيع الأعمار</h4>
+              <canvas id="ageDistributionChart"></canvas>
+            </div>
+
+            <div class="chart-card col-md-6">
+              <h4>تطور نسبة النجاح عبر الفصول</h4>
+              <canvas id="successTrendChart"></canvas>
+            </div>
+          </div>
+
+          <div
+            id="statsExplanation"
+            class="mt-4 p-3 bg-light rounded border text-primary fw-bold"
+          ></div>
+        </div>
+
+        <div id="electronicLibrarySection" class="section neo-section">
+          <div class="section-title text-center mb-4">
+            <h2 class="fw-bold text-primary">
+              <i class="fas fa-book-open-reader me-2"></i>
+              المكتبة الإلكترونية
+            </h2>
+            <p class="text-muted">
+              📚 تصفح الكتب والمراجع الأكاديمية بصيغة PDF
+            </p>
+          </div>
+
+          <!-- البحث والفلترة -->
+          <div class="row g-2 align-items-center mb-4">
+            <div class="col-lg-4 col-md-6">
+              <div class="input-group">
+                <span class="input-group-text"
+                  ><i class="fas fa-search"></i
+                ></span>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="librarySearch"
+                  placeholder="ابحث عن كتاب أو مؤلف..."
+                  autocomplete="off"
+                />
+              </div>
+              <div id="autocompleteList" class="autocomplete-items"></div>
+            </div>
+            <div class="col-md-2">
+              <select class="form-select" id="libraryFilterCategory">
+                <option value="all">📚 جميع الفئات</option>
+                <option value="geography">🌍 الجغرافيا</option>
+                <option value="history">🏛 التاريخ</option>
+                <option value="ethics">⚖ الأخلاقيات</option>
+                <option value="technology">💻 التكنولوجيا</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select class="form-select" id="libraryFilterAuthor">
+                <option value="all">👤 كل المؤلفين</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select class="form-select" id="libraryFilterYear">
+                <option value="all">📅 كل السنوات</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- شبكة الكتب -->
+          <div
+            id="libraryGrid"
+            class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4"
+          >
+            <!-- سيتم تعبئة البطاقات هنا عبر JavaScript -->
+          </div>
+
+          <!-- نافذة تفاصيل الكتاب -->
+          <div
+            class="modal fade"
+            id="bookDetailsModal"
+            tabindex="-1"
+            aria-labelledby="bookDetailsLabel"
+            aria-hidden="true"
+          >
+            <div
+              class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"
+            >
+              <div class="modal-content p-4 rounded-4 shadow">
+                <div class="modal-header border-0">
+                  <h5
+                    class="modal-title fw-bold text-primary"
+                    id="bookDetailsLabel"
+                  >
+                    📖 تفاصيل الكتاب
+                  </h5>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="إغلاق"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <h3 id="modalBookTitle" class="fw-bold text-dark mb-3"></h3>
+                  <ul class="list-unstyled text-muted mb-4">
+                    <li>
+                      <strong class="text-primary">المؤلف:</strong>
+                      <span id="modalBookAuthor"></span>
+                    </li>
+                    <li>
+                      <strong class="text-primary">السنة:</strong>
+                      <span id="modalBookYear"></span>
+                    </li>
+                    <li>
+                      <strong class="text-primary">الفئة:</strong>
+                      <span id="modalBookCategory"></span>
+                    </li>
+                  </ul>
+                  <p id="modalBookDescription" class="lead text-secondary"></p>
+
+                  <!-- عرض PDF -->
+                  <div
+                    id="pdfViewerContainer"
+                    class="my-4 rounded border"
+                    style="height: 600px; overflow: hidden"
+                  ></div>
+
+                  <div
+                    class="mt-4 d-flex justify-content-between flex-wrap gap-2"
+                  >
+                    <button
+                      id="downloadBookBtn"
+                      class="btn btn-primary flex-fill"
+                    >
+                      <i class="fas fa-download me-2"></i> تحميل الكتاب
+                    </button>
+                    <button
+                      id="addFavoriteBtn"
+                      class="btn btn-warning text-dark flex-fill"
+                    >
+                      <i class="fas fa-star me-2"></i> إضافة للمفضلة
+                    </button>
+                  </div>
+
+                  <!-- التعليقات -->
+                  <div class="mt-5">
+                    <h5 class="mb-3 text-primary">
+                      <i class="fas fa-comments me-2"></i> التقييمات
+                    </h5>
+                    <div id="ratingsSection" class="mb-3"></div>
+                    <textarea
+                      id="reviewText"
+                      class="form-control"
+                      placeholder="✍️ اكتب تعليقك هنا..."
+                      rows="3"
+                    ></textarea>
+                    <button id="submitReviewBtn" class="btn btn-success mt-3">
+                      إرسال التعليق
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="excellenceAchievementsSection"
+          class="section hidden neo-section"
+        >
+          <div class="section-title text-center mb-4">
+            <h2 class="fw-bold text-warning">🏆 التميز والإنجازات</h2>
+            <p class="text-muted">
+              تعرف على أبرز إنجازات الطلبة والأساتذة في مختلف المجالات
+              الأكاديمية
+            </p>
+          </div>
+
+          <!-- أدوات البحث والفلترة -->
+          <div class="row mb-4 px-3 g-2 align-items-center">
+            <div class="col-md-4 mb-2 position-relative">
+              <input
+                type="text"
+                class="form-control"
+                id="achievementSearch"
+                placeholder="🔍 ابحث عن إنجاز أو اسم..."
+                autocomplete="off"
+              />
+              <div id="autocompleteList" class="autocomplete-items"></div>
+            </div>
+            <div class="col-md-3 mb-2">
+              <select class="form-select" id="achievementFilterCategory">
+                <option value="all">كل الإنجازات</option>
+                <option value="student">إنجازات الطلبة</option>
+                <option value="teacher">إنجازات الأساتذة</option>
+              </select>
+            </div>
+            <div class="col-md-3 mb-2">
+              <select class="form-select" id="achievementFilterField">
+                <option value="all">كل المجالات</option>
+                <option value="science">علوم</option>
+                <option value="literature">أدب</option>
+                <option value="technology">تقنية</option>
+              </select>
+            </div>
+            <div class="col-md-2 mb-2">
+              <select class="form-select" id="achievementSort">
+                <option value="latest">الأحدث</option>
+                <option value="topRated">الأكثر تقييماً</option>
+                <option value="mostViewed">الأكثر مشاهدة</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- شبكة الإنجازات -->
+          <div
+            id="achievementsGrid"
+            class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4"
+          >
+            <!-- الإنجازات تُدرج هنا عبر JS -->
+          </div>
+
+          <!-- أزرار التنقل -->
+          <div class="d-flex justify-content-center mt-4">
+            <button id="loadMoreBtn" class="btn btn-outline-primary">
+              تحميل المزيد
+            </button>
+          </div>
+
+          <!-- مودال تفاصيل الإنجاز -->
+          <div
+            class="modal fade"
+            id="achievementDetailsModal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div
+              class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"
+            >
+              <div class="modal-content p-3">
+                <div class="modal-header border-0">
+                  <h5 class="modal-title fw-bold" id="modalAchievementTitle">
+                    تفاصيل الإنجاز
+                  </h5>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="إغلاق"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <img
+                    id="modalAchievementImage"
+                    src=""
+                    alt="صورة الإنجاز"
+                    class="img-fluid rounded mb-3"
+                  />
+                  <p>
+                    <strong>المجال:</strong>
+                    <span id="modalAchievementField"></span>
+                  </p>
+                  <p>
+                    <strong>الفئة:</strong>
+                    <span id="modalAchievementCategory"></span>
+                  </p>
+                  <p>
+                    <strong>التاريخ:</strong>
+                    <span id="modalAchievementDate"></span>
+                  </p>
+                  <p id="modalAchievementDescription"></p>
+
+                  <div class="mb-3" id="modalAchievementFiles">
+                    <!-- روابط الملفات (شهادات، فيديوهات) تظهر هنا -->
+                  </div>
+
+                  <div class="mb-3">
+                    <strong>المشاهدات:</strong>
+                    <span id="modalViewsCount"></span>
+                    <button id="favoriteBtn" class="btn btn-warning ms-3">
+                      ☆ إضافة للمفضلة
+                    </button>
+                  </div>
+
+                  <hr />
+
+                  <!-- نظام التقييم -->
+                  <div>
+                    <h6>التقييم</h6>
+                    <div
+                      id="ratingStars"
+                      style="font-size: 1.6rem; color: #f5c518; cursor: pointer"
+                    >
+                      ★★★★★
+                    </div>
+                    <small id="ratingValue" class="text-muted"></small>
+                  </div>
+
+                  <!-- التعليقات -->
+                  <div class="mt-3">
+                    <h6>التعليقات</h6>
+                    <div
+                      id="commentsList"
+                      style="
+                        max-height: 200px;
+                        overflow-y: auto;
+                        border: 1px solid #ddd;
+                        border-radius: 8px;
+                        padding: 10px;
+                      "
+                    >
+                      <!-- تظهر التعليقات هنا -->
+                    </div>
+                    <textarea
+                      id="commentInput"
+                      class="form-control mt-2"
+                      placeholder="اكتب تعليقك هنا..."
+                    ></textarea>
+                    <button id="submitCommentBtn" class="btn btn-success mt-2">
+                      إرسال التعليق
+                    </button>
+                  </div>
+
+                  <!-- أزرار المشاركة -->
+                  <div class="mt-4 d-flex gap-2">
+                    <button class="btn btn-primary" id="shareFacebook">
+                      فيسبوك
+                    </button>
+                    <button class="btn btn-info text-white" id="shareTwitter">
+                      تويتر
+                    </button>
+                    <button class="btn btn-success" id="shareWhatsApp">
+                      واتساب
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="messagesInquiriesSection" class="section neo-section">
+          <div class="section-title text-center mb-4">
+            <h2 class="fw-bold text-info">📩 رسائل واستفسارات الطلبة</h2>
+            <p class="text-muted">
+              إدارة الرسائل والردود عليها بشكل سريع ومرتب
+            </p>
+          </div>
+
+          <!-- بحث متقدم -->
+          <div class="row mb-3 px-3">
+            <div class="col-md-4 mb-2">
+              <input
+                type="text"
+                id="messageSearch"
+                class="form-control"
+                placeholder="🔍 ابحث حسب اسم الطالب أو محتوى الرسالة..."
+              />
+            </div>
+
+            <div class="col-md-3 mb-2">
+              <select id="messageStatusFilter" class="form-select">
+                <option value="all">كل الرسائل</option>
+                <option value="new">جديدة</option>
+                <option value="in_progress">قيد المعالجة</option>
+                <option value="replied">تم الرد عليها</option>
+              </select>
+            </div>
+
+            <div class="col-md-3 mb-2">
+              <select id="messageTopicFilter" class="form-select">
+                <option value="all">كل المواضيع</option>
+                <option value="academic">استفسار أكاديمي</option>
+                <option value="complaint">شكوى</option>
+                <option value="technical">طلب مساعدة تقنية</option>
+                <option value="suggestion">اقتراح</option>
+              </select>
+            </div>
+
+            <div class="col-md-2 mb-2">
+              <button
+                id="advancedSearchBtn"
+                class="btn btn-outline-primary w-100"
+              >
+                بحث متقدم
+              </button>
+            </div>
+          </div>
+
+          <!-- قائمة الرسائل -->
+          <div
+            id="messagesList"
+            class="list-group mb-4"
+            style="max-height: 450px; overflow-y: auto"
+          >
+            <!-- قائمة الرسائل تظهر هنا -->
+          </div>
+
+          <!-- تفاصيل الرسالة + الرد + ردود جاهزة -->
+          <div id="messageDetail" class="card d-none">
+            <div
+              class="card-header d-flex justify-content-between align-items-center"
+            >
+              <h5 class="mb-0" id="detailStudentName"></h5>
+              <button
+                id="closeDetailBtn"
+                class="btn btn-sm btn-outline-secondary"
+              >
+                &times;
+              </button>
+            </div>
+            <div class="card-body">
+              <p><strong>الحالة:</strong> <span id="detailStatus"></span></p>
+              <p><strong>الموضوع:</strong> <span id="detailTopic"></span></p>
+              <p>
+                <strong>تحليل المشاعر:</strong>
+                <span id="detailSentiment"></span>
+              </p>
+              <p><strong>المحتوى:</strong></p>
+              <p id="detailContent" style="white-space: pre-wrap"></p>
+
+              <hr />
+
+              <label for="cannedReplies" class="form-label fw-bold"
+                >ردود جاهزة:</label
+              >
+              <select id="cannedReplies" class="form-select mb-2">
+                <option value="">اختر رد جاهز...</option>
+                <option value="شكراً لتواصلك، سنقوم بالرد قريباً.">
+                  شكراً لتواصلك، سنقوم بالرد قريباً.
+                </option>
+                <option value="يرجى توضيح المشكلة بشكل أكبر لنتمكن من مساعدتك.">
+                  يرجى توضيح المشكلة بشكل أكبر لنتمكن من مساعدتك.
+                </option>
+                <option value="تم استلام طلبك وسنتابع معك في أقرب وقت.">
+                  تم استلام طلبك وسنتابع معك في أقرب وقت.
+                </option>
+              </select>
+
+              <label for="replyContent" class="form-label fw-bold"
+                >الرد على الطالب:</label
+              >
+              <textarea
+                id="replyContent"
+                class="form-control"
+                rows="4"
+                placeholder="اكتب ردك هنا..."
+              ></textarea>
+
+              <div
+                class="mt-3 d-flex justify-content-between align-items-center"
+              >
+                <input type="file" id="fileAttachment" />
+                <button id="sendReplyBtn" class="btn btn-primary">
+                  إرسال الرد
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="contactManagementSection" class="section neo-section">
+          <div class="section-title text-center mb-4">
+            <h2 class="fw-bold text-primary">💬 تواصل مع الإدارة أو زملائك</h2>
+            <p class="text-muted">أرسل واستقبل الرسائل بسهولة داخل النظام</p>
+          </div>
+
+          <div class="row">
+            <!-- قائمة جهات الاتصال -->
+            <div
+              class="col-md-4 border-end"
+              style="max-height: 500px; overflow-y: auto"
+            >
+              <input
+                type="text"
+                id="contactSearch"
+                class="form-control mb-3"
+                placeholder="ابحث عن جهة اتصال..."
+              />
+              <ul id="contactList" class="list-group">
+                <!-- جهات الاتصال مع حالة الاتصال -->
+                <li class="list-group-item contact-item" data-name="أحمد">
+                  أحمد <span class="status online">●</span>
+                </li>
+                <li class="list-group-item contact-item" data-name="سارة">
+                  سارة <span class="status offline">●</span>
+                </li>
+                <li class="list-group-item contact-item" data-name="محمد">
+                  محمد <span class="status online">●</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- صندوق المحادثة -->
+            <div class="col-md-8 d-flex flex-column" style="max-height: 500px">
+              <div id="chatHeader" class="border-bottom py-2 px-3 fw-bold">
+                اختر جهة اتصال لبدء المحادثة
+              </div>
+              <div
+                id="chatMessages"
+                class="flex-grow-1 overflow-auto p-3"
+                style="background: #f9f9f9; border-radius: 0 0 10px 10px"
+              >
+                <!-- تظهر هنا الرسائل -->
+              </div>
+
+              <div class="d-flex align-items-center mt-2 gap-2">
+                <textarea
+                  id="chatInput"
+                  class="form-control"
+                  rows="2"
+                  placeholder="اكتب رسالتك هنا..."
+                  disabled
+                ></textarea>
+
+                <input
+                  type="file"
+                  id="imageInput"
+                  accept="image/*"
+                  style="display: none"
+                />
+                <button
+                  id="uploadImageBtn"
+                  class="btn btn-secondary"
+                  title="إرسال صورة 📷"
+                >
+                  📷
+                </button>
+
+                <button id="sendChatBtn" class="btn btn-primary" disabled>
+                  إرسال
+                </button>
+              </div>
+
+              <div
+                id="typingIndicator"
+                style="
+                  font-style: italic;
+                  color: #666;
+                  margin-top: 4px;
+                  height: 18px;
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="studentSection" class="section">
+          <div class="exam timetable">
+            <h2>الفصل الثاني</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>التوقيت</th>
+                  <th>المادة</th>
+                  <th>رقم القاعة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>13 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>المناخ</td>
+                  <td>38-718</td>
+                  <td>muhammed.hn</td>
+                </tr>
+                <tr>
+                  <td>16 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>الإتجاهات الكلاسيكية الحديثة في علم الإجتماع</td>
+                  <td>38-718</td>
+                  <td>wasila.bn</td>
+                </tr>
+                <tr>
+                  <td>18 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>جغرافية المغرب العامة</td>
+                  <td>38-718</td>
+                  <td>bansalem.rj</td>
+                </tr>
+                <tr>
+                  <td>20 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>جغرافية الأرياف"</td>
+                  <td>38-718</td>
+                  <td>muhammad.zr</td>
+                </tr>
+                <tr>
+                  <td>23 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>مدخل لدراسة تاريخ المغرب المعاصر والراهن"</td>
+                  <td>38-718</td>
+                  <td>hisham.mr</td>
+                </tr>
+                <tr>
+                  <td>23 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>المهارات الحياتية والذاتية"</td>
+                  <td>38-718</td>
+                  <td>muhammed.fs</td>
+                </tr>
+                <tr>
+                  <td>23 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>اللغات الأجنبية</td>
+                  <td>38-718</td>
+                  <td>
+                    ali.ch <br />
+                    zainab.fr
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- فصل ثالث -->
+          <div class="exam timetable">
+            <h2>فصل الرابع</h2>
+            <table id="second-table">
+              <!-- إضافة id هنا -->
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>التوقيت</th>
+                  <th>المادة</th>
+                  <th>رقم القاعة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>الخرائط والسيميولوجيا</td>
+                  <td>38-719</td>
+                  <td>muhammed.hm</td>
+                </tr>
+                <tr>
+                  <td>12 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>النظم البيئية والتربة والنبات</td>
+                  <td>38-719</td>
+                  <td>abdulsalam.sa</td>
+                </tr>
+                <tr>
+                  <td>15 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>جغرافية البحر المتوسط وإفريقيا جنوب الصحراء</td>
+                  <td>38-719</td>
+                  <td>abdulsalam.sa</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>جغرافية الطاقة</td>
+                  <td>38-719</td>
+                  <td>muhammed.hn</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>دينامية المجال الحضري</td>
+                  <td>38-719</td>
+                  <td>bushra.sb</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>المهارات الهياتية والذاتية</td>
+                  <td>38-719</td>
+                  <td>muhammed.by</td>
+                </tr>
+                <tr>
+                  <td>23 May 2022</td>
+                  <td>09-12 AM</td>
+                  <td>اللغات الأجنبية</td>
+                  <td>38-718</td>
+                  <td>
+                    ali.ch <br />
+                    nawar.af
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="exam timetable">
+            <h2>فصل السادس - مسار البيئة</h2>
+            <table id="third-table">
+              <!-- إضافة id هنا -->
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>التوقيت</th>
+                  <th>المادة</th>
+                  <th>رقم القاعة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>تهيئة الجبل</td>
+                  <td>38-719</td>
+                  <td>muhammed.hn</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>التربة</td>
+                  <td>38-719</td>
+                  <td>najm.al</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>المخاطر البيئية</td>
+                  <td>38-719</td>
+                  <td>muhammed.ht</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>الهيدرولوجيا</td>
+                  <td>38-719</td>
+                  <td>souad.bn</td>
+                </tr>
+                <tr>
+                  <td>12 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>DBMS140</td>
+                  <td>38-719</td>
+                  <td>38-718</td>
+                </tr>
+                <tr>
+                  <td>15 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>MTH200</td>
+                  <td>38-719</td>
+                  <td>38-718</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>NS250</td>
+                  <td>38-719</td>
+                  <td>38-718</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="exam timetable">
+            <h2>فصل السادس - مسار التهيئة</h2>
+            <table id="fourth-table">
+              <!-- إضافة id هنا -->
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>التوقيت</th>
+                  <th>المادة</th>
+                  <th>رقم القاعة</th>
+                  <th>الاستاذ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>البيئة الحضرية</td>
+                  <td>38-719</td>
+                  <td>magda.sb</td>
+                </tr>
+                <tr>
+                  <td>12 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>الجهة والجهوية</td>
+                  <td>38-719</td>
+                  <td>muhammad.zr</td>
+                </tr>
+                <tr>
+                  <td>15 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>اقتصاد محلي</td>
+                  <td>38-719</td>
+                  <td>idris.zh</td>
+                </tr>
+                <tr>
+                  <td>18 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>مقاربة مقولاتية</td>
+                  <td>38-719</td>
+                  <td>bushti.kh</td>
+                </tr>
+                <tr>
+                  <td>10 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>CS300</td>
+                  <td>38-719</td>
+                  <td>38-718</td>
+                </tr>
+                <tr>
+                  <td>12 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>DBMS140</td>
+                  <td>38-719</td>
+                  <td>38-718</td>
+                </tr>
+                <tr>
+                  <td>15 June 2022</td>
+                  <td>10-01 PM</td>
+                  <td>MTH200</td>
+                  <td>38-719</td>
+                  <td>38-718</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ سكريبتات إضافية -->
+
+    <script>
+      const sections = document.querySelectorAll(".section");
+
+      const sidebarButtons = {
+        dashboardButton: "teacherSection",
+        studentButton: "studentSection",
+        Class_statisticsButton: "classStatisticsSection",
+        Electronic_libraryButton: "electronicLibrarySection",
+        Excellence_achievementsButton: "excellenceAchievementsSection",
+        messages_inquiriesButton: "messagesInquiriesSection",
+        Contact_managementButton: "contactManagementSection",
+      };
+
+      Object.keys(sidebarButtons).forEach((buttonId) => {
+        const button = document.getElementById(buttonId);
+        const sectionId = sidebarButtons[buttonId];
+
+        if (button) {
+          button.addEventListener("click", () => {
+            // إزالة تفعيل جميع الأقسام
+            sections.forEach((section) => {
+              section.classList.remove("active");
+            });
+
+            // إزالة تفعيل الأزرار الجانبية
+            document.querySelectorAll(".selectors").forEach((btn) => {
+              btn.classList.remove("activeBar");
+            });
+
+            // تفعيل القسم المرتبط
+            const sectionToShow = document.getElementById(sectionId);
+            if (sectionToShow) {
+              sectionToShow.classList.add("active");
+            }
+
+            // تفعيل الزر الجانبي الحالي
+            button.classList.add("activeBar");
+          });
+        }
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        let pageGroup = document.body.getAttribute("data-page-group"); // تحديد مجموعة الصفحة
+        let savedLang = localStorage.getItem(`language_${pageGroup}`) || "ar"; // استرجاع اللغة المحفوظة أو الافتراضية
+
+        // ضبط اللغة عند تحميل الصفحة
+        fetch(`/set_language/${savedLang}`, { method: "POST" }).then(() =>
+          loadTranslations(savedLang)
+        );
+
+        function loadTranslations(lang) {
+          fetch(`/get_translations/${lang}`)
+            .then((response) => response.json())
+            .then((data) => updateTranslations(data.translations));
+        }
+
+        window.changeLanguage = function (lang) {
+          localStorage.setItem(`language_${pageGroup}`, lang); // حفظ اللغة الخاصة بالمجموعة فقط
+
+          fetch(`/change_language/${lang}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.success) {
+                updateTranslations(data.translations);
+              }
+            });
+
+          // تحديث الجلسة لضمان حفظ اللغة عند إعادة تشغيل الموقع
+          fetch(`/set_language/${lang}`, { method: "POST" });
+
+          // 🔥 إعلام الصفحات الأخرى داخل نفس المجموعة بتحديث الترجمة
+          localStorage.setItem(
+            "language_update",
+            JSON.stringify({ group: pageGroup, lang: lang })
+          );
+        };
+
+        function updateTranslations(translations) {
+          document.querySelectorAll("[data-translate]").forEach((element) => {
+            let key = element.getAttribute("data-translate");
+            if (translations[key]) {
+              if (
+                element.tagName === "INPUT" ||
+                element.tagName === "TEXTAREA"
+              ) {
+                element.setAttribute("placeholder", translations[key]);
+              } else if (element.tagName === "OPTION") {
+                element.textContent = translations[key];
+              } else {
+                element.textContent = translations[key];
+              }
+            }
+          });
+        }
+
+        // 🔥 الاستماع لتحديث اللغة من الصفحات الأخرى داخل نفس المجموعة فقط
+        window.addEventListener("storage", function (event) {
+          if (event.key === "language_update") {
+            let data = JSON.parse(event.newValue);
+            if (data.group === pageGroup) {
+              loadTranslations(data.lang);
+            }
+          }
+        });
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const semesterSelect = document.getElementById("semesterSelect");
+      const chartTypeSelect = document.getElementById("chartTypeSelect");
+      const filterGender = document.getElementById("filterGender");
+      const filterSubject = document.getElementById("filterSubject");
+
+      const filterSpecialization = document.getElementById(
+        "filterSpecialization"
+      );
+      const semesterTitle = document.getElementById("classStatsSemesterTitle");
+      const statsExplanation = document.getElementById("statsExplanation");
+      const gradesSummary = document.getElementById("gradesSummary");
+
+      let gradesChart, attendanceChart, ageDistributionChart, successTrendChart;
+
+      function createChart(ctx, type, data, options = {}) {
+        return new Chart(ctx, {
+          type,
+          data,
+          options: {
+            responsive: true,
+            animation: {
+              duration: 1000,
+              easing: "easeInOutQuad",
+            },
+            ...options,
+          },
+        });
+      }
+
+      function updateCharts() {
+        const semester = semesterSelect.value
+          .replace("students_", "")
+          .toLowerCase();
+        const chartType = chartTypeSelect.value;
+        const subject = filterSubject.value; // القيمة الجديدة
+        semesterTitle.textContent =
+          semesterSelect.options[semesterSelect.selectedIndex].text;
+
+        fetch(`/api/class_stats?semester=${semester}&subject=${subject}`)
+          .then((response) => response.json())
+          .then((data) => {
+            // عرض بطاقات عدد الطلاب والأساتذة
+            document.getElementById("totalStudents").textContent =
+              data.students?.total ?? "--";
+            document.getElementById("maleCount").textContent =
+              data.students?.males ?? "--";
+            document.getElementById("femaleCount").textContent =
+              data.students?.females ?? "--";
+            document.getElementById("totalProfessors").textContent =
+              data.professors ?? "--";
+
+            const chartsContainer = document.querySelector(".charts-container");
+
+            if (data.error) {
+              statsExplanation.textContent = `⚠️ ${data.error}`;
+              gradesSummary.textContent = "";
+              chartsContainer.style.display = "none";
+              return;
+            }
+
+            chartsContainer.style.display = "flex"; // إظهار الرسومات عند توفر بيانات
+
+            const gradesData = data.grades;
+            const attendanceData = data.attendance || {
+              present: 80,
+              absent: 20,
+            };
+            const agesData = data.ages || { 18: 10, 19: 15, 20: 20 };
+            const successTrendData = data.successTrend || [60, 65, 68, 70, 72];
+
+            // 🧨 تدمير الرسوم القديمة
+            if (gradesChart) gradesChart.destroy();
+            if (attendanceChart) attendanceChart.destroy();
+            if (ageDistributionChart) ageDistributionChart.destroy();
+            if (successTrendChart) successTrendChart.destroy();
+
+            // 🟩 رسم توزيع الدرجات
+            gradesChart = createChart(
+              document.getElementById("gradesChart").getContext("2d"),
+              chartType,
+              {
+                labels: ["نجاح", "رسوب", "تميز", "غياب"],
+                datasets: [
+                  {
+                    label: "النسبة (%)",
+                    data: [
+                      gradesData.success,
+                      gradesData.fail,
+                      gradesData.excellence,
+                      gradesData.absent, // إضافة عمود الغياب
+                    ],
+                    backgroundColor: [
+                      "#4CAF50",
+                      "#F44336",
+                      "#FFD700",
+                      "#9E9E9E",
+                    ],
+                    borderWidth: 1,
+                  },
+                ],
+              },
+              {
+                plugins: {
+                  legend: { display: chartType !== "bar" },
+                },
+                scales:
+                  chartType === "bar"
+                    ? { y: { beginAtZero: true, max: 100 } }
+                    : {},
+              }
+            );
+
+            gradesSummary.textContent = `نسبة النجاح: ${gradesData.success}٪ | نسبة الرسوب: ${gradesData.fail}٪ | نسبة التميز: ${gradesData.excellence}٪ | نسبة الغياب: ${gradesData.absent}٪`;
+
+            // 🟩 رسم نسبة الحضور والغياب
+            attendanceChart = createChart(
+              document.getElementById("attendanceChart").getContext("2d"),
+              "pie",
+              {
+                labels: ["حضور", "غياب"],
+                datasets: [
+                  {
+                    data: [attendanceData.present, attendanceData.absent],
+                    backgroundColor: ["#2196F3", "#E91E63"],
+                  },
+                ],
+              }
+            );
+
+            // 🟩 رسم توزيع الأعمار
+            ageDistributionChart = createChart(
+              document.getElementById("ageDistributionChart").getContext("2d"),
+              "bar",
+              {
+                labels: Object.keys(agesData),
+                datasets: [
+                  {
+                    label: "عدد الطلاب",
+                    data: Object.values(agesData),
+                    backgroundColor: "#673AB7",
+                  },
+                ],
+              },
+              { scales: { y: { beginAtZero: true } } }
+            );
+
+            // 🟩 رسم تطور نسبة النجاح
+            successTrendChart = createChart(
+              document.getElementById("successTrendChart").getContext("2d"),
+              "line",
+              {
+                labels: ["S1", "S2", "S3", "S4", "S5", "S6", "SB5", "SB6"],
+                datasets: [
+                  {
+                    label: "نسبة النجاح (%)",
+                    data: successTrendData,
+                    borderColor: "#00BCD4",
+                    fill: false,
+                    tension: 0.3,
+                    pointBackgroundColor: "#00BCD4",
+                  },
+                ],
+              },
+              { scales: { y: { beginAtZero: true, max: 100 } } }
+            );
+
+            // 🟦 شرح التحليل
+            const prev = successTrendData[successTrendData.length - 2] || 0;
+            const current = successTrendData[successTrendData.length - 1];
+            const diff = (current - prev).toFixed(1);
+            const trendText =
+              diff > 0
+                ? `أعلى بـ ${diff}٪`
+                : diff < 0
+                ? `أقل بـ ${Math.abs(diff)}٪`
+                : `ثابتة`;
+            statsExplanation.textContent = `📊 نسبة النجاح في الفصل الحالي ${trendText} مقارنة بالفصل السابق.`;
+          })
+
+          .catch((err) => {
+            console.error("فشل في جلب البيانات:", err);
+            statsExplanation.textContent = "❌ حدث خطأ أثناء تحميل البيانات.";
+            gradesSummary.textContent = "";
+          });
+      }
+
+      // عند تغيير الفلاتر
+      [
+        semesterSelect,
+        chartTypeSelect,
+        filterGender,
+        filterSpecialization,
+        filterSubject,
+      ].forEach((el) => {
+        el.addEventListener("change", updateCharts);
+      });
+
+      // عند تحميل الصفحة لأول مرة
+      document.addEventListener("DOMContentLoaded", updateCharts);
+    </script>
+    <script>
+      const books = [
+        {
+          id: 1,
+          title: "الجغرافيا الطبيعية",
+          author: "محمد سعيد",
+          year: 2020,
+          category: "geography",
+          description: "كتاب شامل عن الجغرافيا الطبيعية...",
+          fileUrl: "static/uploads/books/Noor.pdf",
+          cover: "static/uploads/books/img1.png",
+        },
+        {
+          id: 2,
+          title: "تاريخ المغرب",
+          author: "علي بن يوسف",
+          year: 2018,
+          category: "history",
+          description: "تاريخ المغرب عبر العصور...",
+          fileUrl: "books/morocco_history.pdf",
+          cover: "img/morocco_history.png",
+        },
+        {
+          id: 3,
+          title: "أخلاقيات المهنة",
+          author: "سميرة الطيب",
+          year: 2022,
+          category: "ethics",
+          description: "مبادئ الأخلاقيات المهنية في العمل...",
+          fileUrl: "books/professional_ethics.pdf",
+          cover: "img/ethics_cover.png",
+        },
+      ];
+
+      let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+      function populateFilters() {
+        const authors = [...new Set(books.map((b) => b.author))];
+        const years = [...new Set(books.map((b) => b.year))].sort();
+
+        const authorSelect = document.getElementById("libraryFilterAuthor");
+        const yearSelect = document.getElementById("libraryFilterYear");
+
+        authors.forEach((author) => {
+          authorSelect.innerHTML += `<option value="${author}">${author}</option>`;
+        });
+
+        years.forEach((year) => {
+          yearSelect.innerHTML += `<option value="${year}">${year}</option>`;
+        });
+      }
+
+      function renderBooks() {
+        const grid = document.getElementById("libraryGrid");
+        grid.innerHTML = "";
+
+        const searchTerm = document
+          .getElementById("librarySearch")
+          .value.toLowerCase();
+        const category = document.getElementById("libraryFilterCategory").value;
+        const author = document.getElementById("libraryFilterAuthor").value;
+        const year = document.getElementById("libraryFilterYear").value;
+
+        const filtered = books.filter((book) => {
+          return (
+            (book.title.toLowerCase().includes(searchTerm) ||
+              book.author.toLowerCase().includes(searchTerm)) &&
+            (category === "all" || book.category === category) &&
+            (author === "all" || book.author === author) &&
+            (year === "all" || book.year.toString() === year)
+          );
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<p class="text-center text-muted">لا توجد كتب مطابقة.</p>';
+          return;
+        }
+
+        filtered.forEach((book) => {
+          const card = document.createElement("div");
+          card.className = "col";
+          card.innerHTML = `
+        <div class="card h-100 shadow-sm" data-id="${book.id}">
+          <img src="${
+            book.cover || "img/book_cover_placeholder.png"
+          }" class="card-img-top" />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${book.title}</h5>
+            <p class="card-text text-muted mb-1">المؤلف: ${book.author}</p>
+            <p class="card-text text-muted mb-1">السنة: ${book.year}</p>
+            <button class="btn btn-sm btn-outline-primary mt-auto">عرض التفاصيل</button>
+          </div>
+        </div>
+      `;
+          grid.appendChild(card);
+          card
+            .querySelector("button")
+            .addEventListener("click", () => openBookModal(book.id));
+        });
+      }
+
+      function openBookModal(bookId) {
+        const book = books.find((b) => b.id === bookId);
+        if (!book) return;
+
+        document.getElementById("modalBookTitle").textContent = book.title;
+        document.getElementById("modalBookAuthor").textContent = book.author;
+        document.getElementById("modalBookYear").textContent = book.year;
+        document.getElementById("modalBookCategory").textContent =
+          book.category;
+        document.getElementById("modalBookDescription").textContent =
+          book.description;
+
+        const viewer = document.getElementById("pdfViewerContainer");
+        viewer.innerHTML = `<iframe src="${book.fileUrl}" width="100%" height="100%" style="border:none;"></iframe>`;
+
+        const downloadBtn = document.getElementById("downloadBookBtn");
+        downloadBtn.onclick = () => window.open(book.fileUrl, "_blank");
+
+        const favBtn = document.getElementById("addFavoriteBtn");
+        favBtn.textContent = favorites.includes(book.id)
+          ? "حذف من المفضلة ★"
+          : "إضافة للمفضلة ☆";
+        favBtn.onclick = () => toggleFavorite(book.id, favBtn);
+
+        renderRatings(bookId);
+        const modal = new bootstrap.Modal(
+          document.getElementById("bookDetailsModal")
+        );
+        modal.show();
+
+        document.getElementById("submitReviewBtn").dataset.bookId = bookId;
+      }
+
+      function toggleFavorite(bookId, btn) {
+        const index = favorites.indexOf(bookId);
+        if (index === -1) {
+          favorites.push(bookId);
+          btn.textContent = "حذف من المفضلة ★";
+        } else {
+          favorites.splice(index, 1);
+          btn.textContent = "إضافة للمفضلة ☆";
+        }
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+      }
+
+      function renderRatings(bookId) {
+        const ratingsSection = document.getElementById("ratingsSection");
+        const reviews =
+          JSON.parse(localStorage.getItem(`reviews_${bookId}`)) || [];
+
+        if (reviews.length === 0) {
+          ratingsSection.innerHTML =
+            '<p class="text-muted">لا توجد تقييمات بعد.</p>';
+          return;
+        }
+
+        ratingsSection.innerHTML = reviews
+          .map(
+            (r) => `
+      <div>
+        <div>⭐️ ${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+        <div>${r.text}</div>
+        <small>${new Date(r.date).toLocaleString()}</small>
+      </div>
+    `
+          )
+          .join("");
+      }
+
+      document
+        .getElementById("submitReviewBtn")
+        .addEventListener("click", () => {
+          const textArea = document.getElementById("reviewText");
+          const bookId =
+            document.getElementById("submitReviewBtn").dataset.bookId;
+          const text = textArea.value.trim();
+
+          if (!text) return alert("يرجى كتابة تعليقك.");
+
+          const review = {
+            rating: 5, // ثابت حالياً
+            text,
+            date: new Date().toISOString(),
+          };
+
+          const reviewsKey = `reviews_${bookId}`;
+          const reviews = JSON.parse(localStorage.getItem(reviewsKey)) || [];
+          reviews.push(review);
+          localStorage.setItem(reviewsKey, JSON.stringify(reviews));
+
+          textArea.value = "";
+          renderRatings(bookId);
+          alert("✅ تم إرسال تعليقك!");
+        });
+
+      const searchInput = document.getElementById("librarySearch");
+      const autocompleteList = document.getElementById("autocompleteList");
+
+      searchInput.addEventListener("input", () => {
+        const val = searchInput.value.trim().toLowerCase();
+        autocompleteList.innerHTML = "";
+        if (!val) return;
+
+        books
+          .filter(
+            (b) =>
+              b.title.toLowerCase().includes(val) ||
+              b.author.toLowerCase().includes(val)
+          )
+          .slice(0, 5)
+          .forEach((book) => {
+            const div = document.createElement("div");
+            div.textContent = `${book.title} - ${book.author}`;
+            div.onclick = () => {
+              searchInput.value = book.title;
+              autocompleteList.innerHTML = "";
+              renderBooks();
+            };
+            autocompleteList.appendChild(div);
+          });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (e.target !== searchInput) autocompleteList.innerHTML = "";
+      });
+
+      [
+        "librarySearch",
+        "libraryFilterCategory",
+        "libraryFilterAuthor",
+        "libraryFilterYear",
+      ].forEach((id) => {
+        document.getElementById(id).addEventListener("change", renderBooks);
+        document.getElementById(id).addEventListener("input", renderBooks);
+      });
+
+      // عند تحميل الصفحة
+      populateFilters();
+      renderBooks();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // بيانات تجريبية - استبدلها ببيانات من سيرفر أو ملف JSON
+      const achievements = [
+        {
+          id: 1,
+          title: "فوز الطالب أحمد بجائزة التميز العلمي",
+          category: "student",
+          field: "science",
+          date: "2025-05-01",
+          description:
+            "تم تكريم الطالب أحمد لما حققه من إنجازات في مجال العلوم التطبيقية.",
+          image: "https://via.placeholder.com/400x250?text=Achievement+1",
+          views: 120,
+          favorites: 10,
+          rating: 4.2,
+          comments: [
+            { user: "سارة", text: "إنجاز رائع، مبروك!" },
+            { user: "محمد", text: "تستحق كل التقدير." },
+          ],
+          files: [
+            { type: "pdf", label: "شهادة التقدير", url: "#" },
+            { type: "video", label: "فيديو الحفل", url: "#" },
+          ],
+        },
+        {
+          id: 2,
+          title: "البروفيسور ليلى تفوز بجائزة أفضل بحث في التقنية",
+          category: "teacher",
+          field: "technology",
+          date: "2025-03-15",
+          description:
+            "البروفيسور ليلى حصلت على جائزة لأفضل بحث في مجال التقنية المتقدمة.",
+          image: "https://via.placeholder.com/400x250?text=Achievement+2",
+          views: 200,
+          favorites: 25,
+          rating: 4.7,
+          comments: [{ user: "جميلة", text: "ألف مبروك للبروفيسور!" }],
+          files: [],
+        },
+        // أضف المزيد حسب الحاجة
+      ];
+
+      // حالة تحميل
+      let displayedCount = 0;
+      const perPage = 6;
+
+      // عرض الإنجازات
+      function renderAchievements() {
+        const grid = document.getElementById("achievementsGrid");
+        grid.innerHTML = "";
+
+        // تطبيق الفلاتر والبحث والفرز
+        let filtered = achievements.filter((a) => {
+          const searchTerm = document
+            .getElementById("achievementSearch")
+            .value.toLowerCase();
+          const categoryFilter = document.getElementById(
+            "achievementFilterCategory"
+          ).value;
+          const fieldFilter = document.getElementById(
+            "achievementFilterField"
+          ).value;
+
+          if (categoryFilter !== "all" && a.category !== categoryFilter)
+            return false;
+          if (fieldFilter !== "all" && a.field !== fieldFilter) return false;
+          if (searchTerm && !a.title.toLowerCase().includes(searchTerm))
+            return false;
+          return true;
+        });
+
+        // فرز حسب الاختيار
+        const sortBy = document.getElementById("achievementSort").value;
+        if (sortBy === "latest") {
+          filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+        } else if (sortBy === "topRated") {
+          filtered.sort((a, b) => b.rating - a.rating);
+        } else if (sortBy === "mostViewed") {
+          filtered.sort((a, b) => b.views - a.views);
+        }
+
+        // عرض عدد محدد (Pagination)
+        displayedCount = Math.min(displayedCount + perPage, filtered.length);
+        const toShow = filtered.slice(0, displayedCount);
+
+        toShow.forEach((ach) => {
+          const card = document.createElement("div");
+          card.className = "col";
+          card.innerHTML = `
+      <div class="card" data-id="${ach.id}" tabindex="0">
+        <div class="icon-type" title="${
+          ach.category === "student" ? "إنجاز طالب" : "إنجاز أستاذ"
+        }">
+          ${ach.category === "student" ? "🎓" : "👩‍🏫"}
+        </div>
+        <img src="${ach.image}" alt="${ach.title}" class="card-img-top" />
+        <div class="card-body">
+          <h5 class="card-title">${ach.title}</h5>
+          <p class="card-text"><strong>المجال:</strong> ${ach.field}</p>
+          <p class="card-text"><strong>التاريخ:</strong> ${ach.date}</p>
+          <p class="card-text">المشاهدات: ${ach.views} | المفضلة: ${
+            ach.favorites
+          } | التقييم: ${ach.rating.toFixed(1)}</p>
+        </div>
+      </div>
+    `;
+          grid.appendChild(card);
+
+          // عند الضغط لفتح مودال التفاصيل
+          card
+            .querySelector(".card")
+            .addEventListener("click", () => openAchievementModal(ach.id));
+        });
+
+        // إظهار زر تحميل المزيد إذا هناك المزيد
+        const loadMoreBtn = document.getElementById("loadMoreBtn");
+        loadMoreBtn.style.display =
+          displayedCount < filtered.length ? "inline-block" : "none";
+      }
+
+      // فتح مودال التفاصيل
+      function openAchievementModal(id) {
+        const ach = achievements.find((a) => a.id === id);
+        if (!ach) return;
+
+        // تحديث تفاصيل المودال
+        document.getElementById("modalAchievementTitle").textContent =
+          ach.title;
+        document.getElementById("modalAchievementImage").src = ach.image;
+        document.getElementById("modalAchievementField").textContent =
+          ach.field;
+        document.getElementById("modalAchievementCategory").textContent =
+          ach.category === "student" ? "طالب" : "أستاذ";
+        document.getElementById("modalAchievementDate").textContent = ach.date;
+        document.getElementById("modalAchievementDescription").textContent =
+          ach.description;
+        document.getElementById("modalViewsCount").textContent = ach.views;
+
+        // روابط الملفات
+        const filesDiv = document.getElementById("modalAchievementFiles");
+        filesDiv.innerHTML = "";
+        ach.files.forEach((file) => {
+          const extIcon =
+            file.type === "pdf" ? "📄" : file.type === "video" ? "🎥" : "🔗";
+          const link = document.createElement("a");
+          link.href = file.url;
+          link.target = "_blank";
+          link.className = "btn btn-outline-primary me-2";
+          link.textContent = `${extIcon} ${file.label}`;
+          filesDiv.appendChild(link);
+        });
+
+        // تحديث زر المفضلة
+        const favBtn = document.getElementById("favoriteBtn");
+        favBtn.textContent =
+          ach.favorites > 0
+            ? `★ المفضلة (${ach.favorites})`
+            : "☆ إضافة للمفضلة";
+        favBtn.onclick = () => {
+          ach.favorites++;
+          favBtn.textContent = `★ المفضلة (${ach.favorites})`;
+          renderAchievements();
+        };
+
+        // التقييم - عرض القيمة فقط (تطوير لاحق لتسجيل التقييمات)
+        document.getElementById(
+          "ratingValue"
+        ).textContent = `تقييم: ${ach.rating.toFixed(1)} / 5`;
+
+        // عرض التعليقات
+        renderComments(ach.comments);
+
+        // حفظ ID الإنجاز المفتوح حالياً
+        currentAchievementId = id;
+
+        // زيادة عدد المشاهدات عند الفتح
+        ach.views++;
+        document.getElementById("modalViewsCount").textContent = ach.views;
+        renderAchievements();
+
+        // إظهار المودال
+        const modalEl = document.getElementById("achievementDetailsModal");
+        const modal = new bootstrap.Modal(modalEl);
+        modal.show();
+      }
+
+      function renderComments(comments) {
+        const commentsList = document.getElementById("commentsList");
+        commentsList.innerHTML = "";
+        comments.forEach((c) => {
+          const div = document.createElement("div");
+          div.className = "mb-2 border-bottom pb-1";
+          div.innerHTML = `<strong>${c.user}</strong>: ${c.text}`;
+          commentsList.appendChild(div);
+        });
+      }
+
+      let currentAchievementId = null;
+
+      // إرسال تعليق جديد
+      document
+        .getElementById("submitCommentBtn")
+        .addEventListener("click", () => {
+          const input = document.getElementById("commentInput");
+          const text = input.value.trim();
+          if (!text || currentAchievementId === null)
+            return alert("يرجى كتابة تعليق!");
+
+          const ach = achievements.find((a) => a.id === currentAchievementId);
+          ach.comments.push({ user: "زائر", text });
+          renderComments(ach.comments);
+          input.value = "";
+        });
+
+      // فلترة وبحث وتحديث العرض عند التغيير
+      [
+        "achievementSearch",
+        "achievementFilterCategory",
+        "achievementFilterField",
+        "achievementSort",
+      ].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          displayedCount = 0; // إعادة التهيئة للصفحة الأولى
+          renderAchievements();
+        });
+      });
+
+      // زر تحميل المزيد
+      document.getElementById("loadMoreBtn").addEventListener("click", () => {
+        renderAchievements();
+      });
+
+      // بحث ذكي autocomplete
+      document
+        .getElementById("achievementSearch")
+        .addEventListener("input", function () {
+          const val = this.value.toLowerCase();
+          const list = document.getElementById("autocompleteList");
+          list.innerHTML = "";
+          if (!val) return;
+          const matches = achievements
+            .filter((a) => a.title.toLowerCase().includes(val))
+            .slice(0, 5);
+          matches.forEach((match) => {
+            const div = document.createElement("div");
+            div.textContent = match.title;
+            div.addEventListener("click", () => {
+              this.value = match.title;
+              list.innerHTML = "";
+              displayedCount = 0;
+              renderAchievements();
+            });
+            list.appendChild(div);
+          });
+        });
+
+      // إخفاء قائمة الاقتراحات عند النقر خارجها
+      document.addEventListener("click", (e) => {
+        if (!document.getElementById("achievementSearch").contains(e.target)) {
+          document.getElementById("autocompleteList").innerHTML = "";
+        }
+      });
+
+      // مشاركة على وسائل التواصل
+      document.getElementById("shareFacebook").addEventListener("click", () => {
+        if (!currentAchievementId) return;
+        const ach = achievements.find((a) => a.id === currentAchievementId);
+        const url = encodeURIComponent(window.location.href);
+        const text = encodeURIComponent(ach.title);
+        window.open(
+          `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`,
+          "_blank"
+        );
+      });
+      document.getElementById("shareTwitter").addEventListener("click", () => {
+        if (!currentAchievementId) return;
+        const ach = achievements.find((a) => a.id === currentAchievementId);
+        const url = encodeURIComponent(window.location.href);
+        const text = encodeURIComponent(ach.title);
+        window.open(
+          `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+          "_blank"
+        );
+      });
+      document.getElementById("shareWhatsApp").addEventListener("click", () => {
+        if (!currentAchievementId) return;
+        const ach = achievements.find((a) => a.id === currentAchievementId);
+        const text = encodeURIComponent(ach.title + " " + window.location.href);
+        window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
+      });
+
+      // بدأ العرض
+      renderAchievements();
+    </script>
+    <script>
+      // نموذج بيانات وهمي للرسائل (يمكن الربط بقاعدة بيانات حقيقية)
+      const messages = [
+        {
+          id: 1,
+          studentName: "محمد علي",
+          status: "new",
+          topic: "academic",
+          content: "هل يمكنني الحصول على نسخة من المحاضرة؟",
+          sentiment: "عادي",
+        },
+        {
+          id: 2,
+          studentName: "سارة أحمد",
+          status: "in_progress",
+          topic: "complaint",
+          content: "لم أتلق الرد على طلبي السابق!",
+          sentiment: "عاجل",
+        },
+        // ... المزيد من الرسائل
+      ];
+
+      let selectedMessageId = null;
+
+      // عرض الرسائل وفقاً للفلترة والبحث
+      function renderMessages() {
+        const searchTerm = document
+          .getElementById("messageSearch")
+          .value.toLowerCase();
+        const statusFilter = document.getElementById(
+          "messageStatusFilter"
+        ).value;
+        const topicFilter = document.getElementById("messageTopicFilter").value;
+
+        const filtered = messages.filter((m) => {
+          const matchesSearch =
+            m.studentName.toLowerCase().includes(searchTerm) ||
+            m.content.toLowerCase().includes(searchTerm);
+
+          const matchesStatus =
+            statusFilter === "all" || m.status === statusFilter;
+          const matchesTopic = topicFilter === "all" || m.topic === topicFilter;
+
+          return matchesSearch && matchesStatus && matchesTopic;
+        });
+
+        const list = document.getElementById("messagesList");
+        list.innerHTML = "";
+        if (filtered.length === 0) {
+          list.innerHTML =
+            "<p class='text-center text-muted'>لا توجد رسائل</p>";
+          return;
+        }
+
+        filtered.forEach((m) => {
+          const color =
+            m.sentiment === "عاجل"
+              ? "danger"
+              : m.sentiment === "شكوى"
+              ? "warning"
+              : "secondary";
+          const item = document.createElement("button");
+          item.className = `list-group-item list-group-item-action border border-${color}`;
+          item.textContent = `${m.studentName} - ${m.content.substring(
+            0,
+            40
+          )}...`;
+          item.onclick = () => showMessageDetail(m.id);
+          list.appendChild(item);
+        });
+      }
+
+      // عرض تفاصيل رسالة معينة
+      function showMessageDetail(id) {
+        selectedMessageId = id;
+        const msg = messages.find((m) => m.id === id);
+        if (!msg) return;
+
+        document.getElementById("detailStudentName").textContent =
+          msg.studentName;
+        document.getElementById("detailStatus").textContent = msg.status;
+        document.getElementById("detailTopic").textContent =
+          {
+            academic: "استفسار أكاديمي",
+            complaint: "شكوى",
+            technical: "طلب مساعدة تقنية",
+            suggestion: "اقتراح",
+          }[msg.topic] || "غير محدد";
+
+        document.getElementById("detailSentiment").textContent = msg.sentiment;
+        document.getElementById("detailContent").textContent = msg.content;
+
+        document.getElementById("replyContent").value = "";
+        document.getElementById("cannedReplies").value = "";
+        document.getElementById("fileAttachment").value = "";
+
+        document.getElementById("messageDetail").classList.remove("d-none");
+      }
+
+      // إغلاق تفاصيل الرسالة
+      document.getElementById("closeDetailBtn").onclick = () => {
+        document.getElementById("messageDetail").classList.add("d-none");
+        selectedMessageId = null;
+      };
+
+      // تعبئة مربع الرد تلقائياً عند اختيار رد جاهز
+      document.getElementById("cannedReplies").onchange = function () {
+        if (this.value) {
+          document.getElementById("replyContent").value = this.value;
+        }
+      };
+
+      // إرسال الرد (مع دعم الإرفاق)
+      document.getElementById("sendReplyBtn").onclick = () => {
+        if (!selectedMessageId) return alert("يرجى اختيار رسالة للرد عليها.");
+
+        const reply = document.getElementById("replyContent").value.trim();
+        if (!reply) return alert("يرجى كتابة الرد.");
+
+        // هنا يمكن إضافة كود إرسال الرد مع المرفقات إلى السيرفر
+        alert("تم إرسال الرد:\n" + reply);
+
+        // تحديث حالة الرسالة
+        const msg = messages.find((m) => m.id === selectedMessageId);
+        if (msg) msg.status = "replied";
+
+        renderMessages();
+        document.getElementById("messageDetail").classList.add("d-none");
+      };
+
+      // تحديث عرض الرسائل عند تغييرات البحث والفلترة
+      document
+        .getElementById("messageSearch")
+        .addEventListener("input", renderMessages);
+      document
+        .getElementById("messageStatusFilter")
+        .addEventListener("change", renderMessages);
+      document
+        .getElementById("messageTopicFilter")
+        .addEventListener("change", renderMessages);
+
+      renderMessages();
+
+      // --- ملاحظة: ---
+
+      // 1. تنبيهات فورية (Notifications):
+      //    يمكن ربط نظام الإشعارات مع WebSocket أو تقنيات Push API لإظهار إشعارات حية عند وصول رسائل جديدة.
+
+      // 2. تحليل المشاعر (Sentiment Analysis):
+      //    يمكن استبدال الخاصية "sentiment" ببيانات تحليل حقيقية باستخدام مكتبات Python أو خدمات API خارجية.
+
+      // 3. دردشة مباشرة:
+      //    تحتاج إلى نظام WebSocket أو خدمات مثل Firebase Realtime DB لعمل محادثة حية.
+
+      // 4. التقارير والإحصائيات:
+      //    يمكن عمل صفحة منفصلة أو لوحة تحكم تحصيلي مع رسم بياني باستخدام مكتبات مثل Chart.js.
+    </script>
+    <script>
+      // بيانات جهات الاتصال - هنا مبدئيًا
+      const contacts = [
+        { name: "أحمد", online: true },
+        { name: "سارة", online: false },
+        { name: "محمد", online: true },
+      ];
+
+      let selectedContact = null;
+      let typingTimeout;
+
+      const contactList = document.getElementById("contactList");
+      const contactSearch = document.getElementById("contactSearch");
+      const chatHeader = document.getElementById("chatHeader");
+      const chatMessages = document.getElementById("chatMessages");
+      const chatInput = document.getElementById("chatInput");
+      const sendChatBtn = document.getElementById("sendChatBtn");
+      const typingIndicator = document.getElementById("typingIndicator");
+      const uploadImageBtn = document.getElementById("uploadImageBtn");
+      const imageInput = document.getElementById("imageInput");
+
+      // صوت الاشعار
+      const messageSound = new Audio(
+        "https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"
+      );
+
+      // تفعيل/تعطيل زر ارسال و textarea عند اختيار جهة
+      function setChatEnabled(enabled) {
+        chatInput.disabled = !enabled;
+        sendChatBtn.disabled = !enabled;
+        if (!enabled) {
+          chatInput.value = "";
+        }
+      }
+
+      // عرض رسالة جديدة في الصندوق
+      function appendMessage(text, self = true, isImage = false) {
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message");
+        msgDiv.classList.add(self ? "self" : "other");
+        if (isImage) {
+          const img = document.createElement("img");
+          img.src = text;
+          img.alt = "صورة مرسلة";
+          msgDiv.appendChild(img);
+        } else {
+          const span = document.createElement("span");
+          span.classList.add("text");
+          span.textContent = text;
+          msgDiv.appendChild(span);
+        }
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        if (!self) {
+          messageSound.play();
+        }
+      }
+
+      // تحميل قائمة جهات الاتصال مع حالة الاتصال
+      function loadContacts(filter = "") {
+        contactList.innerHTML = "";
+        contacts.forEach((c) => {
+          if (c.name.includes(filter)) {
+            const li = document.createElement("li");
+            li.classList.add("list-group-item", "contact-item");
+            li.dataset.name = c.name;
+            li.innerHTML = `${c.name} <span class="status ${
+              c.online ? "online" : "offline"
+            }">●</span>`;
+            contactList.appendChild(li);
+          }
+        });
+      }
+
+      // اختيار جهة اتصال
+      contactList.addEventListener("click", (e) => {
+        if (e.target.closest(".contact-item")) {
+          const li = e.target.closest(".contact-item");
+          const name = li.dataset.name;
+          selectedContact = contacts.find((c) => c.name === name);
+          chatHeader.textContent = `المحادثة مع ${name}`;
+          chatMessages.innerHTML = "";
+          setChatEnabled(true);
+          typingIndicator.textContent = "";
+          // تحميل الرسائل السابقة - هنا فارغة مؤقتا
+        }
+      });
+
+      // بحث في جهات الاتصال
+      contactSearch.addEventListener("input", (e) => {
+        loadContacts(e.target.value.trim());
+      });
+
+      // عند كتابة رسالة - عرض مؤشر كتابة "يكتب..."
+      chatInput.addEventListener("input", () => {
+        if (!selectedContact) return;
+        typingIndicator.textContent = "يكتب...";
+        clearTimeout(typingTimeout);
+        typingTimeout = setTimeout(() => {
+          typingIndicator.textContent = "";
+        }, 1500);
+      });
+
+      // إرسال رسالة نصية
+      sendChatBtn.addEventListener("click", () => {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        appendMessage(text, true);
+        chatInput.value = "";
+        typingIndicator.textContent = "";
+        // محاكاة استقبال رد بعد ثانيتين
+        setTimeout(() => {
+          appendMessage("تم استلام رسالتك", false);
+        }, 2000);
+      });
+
+      // زر رفع صورة - عند الضغط يفتح اختيار الملف
+      uploadImageBtn.addEventListener("click", () => {
+        if (!selectedContact) return alert("اختر جهة اتصال أولًا");
+        imageInput.click();
+      });
+
+      // عند اختيار صورة - عرضها في المحادثة
+      imageInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          appendMessage(ev.target.result, true, true);
+          // محاكاة رد
+          setTimeout(() => {
+            appendMessage("تم استلام الصورة", false);
+          }, 2000);
+        };
+        reader.readAsDataURL(file);
+        imageInput.value = "";
+      });
+
+      // تحميل جهات الاتصال أول مرة
+      loadContacts();
+      setChatEnabled(false);
+    </script>
+
+    <script src="{% static 'js/timeTable.js' %}"></script>
+  </body>
+</html>

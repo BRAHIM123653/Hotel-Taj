@@ -1,0 +1,169 @@
+college/                     ← مجلد المشروع الرئيسي (اسم المجلد الجذر)
+│
+├── accounts/                ← التطبيق الرئيسي (للمستخدمين وتسجيل الدخول)
+│   ├── __init__.py
+│   ├── views.py             ← يحتوي على وظائف العرض (Views)
+│   ├── urls.py              ← روابط التطبيق (URLs)
+│   ├── forms.py             ← نماذج الإدخال (LoginForm)
+│   ├── templates/           ← مجلد القوالب (HTML)
+│   │   └── accounts/
+│   │       ├── login.html                   ← صفحة تسجيل الدخول
+│   │       ├── index.html                   ← الصفحة الرئيسية (home)
+│   │       ├── responsible_dashboard.html   ← لوحة تحكم الإداري
+│   │       ├── student_dashboard.html       ← لوحة تحكم الطالب
+│   │       └── teacher_dashboard.html       ← لوحة تحكم الأستاذ
+│   │       └── student.html     
+│   │       └── manual_input.html       
+│   │       └── advanced_entry.html       
+
+│   └── static/              ← مجلد ثابت خاص بالتطبيق (اختياري، مخصص)
+│       └── css/
+│       └── js/
+│       └── images/
+│
+├── college/                 ← إعدادات المشروع (المجلد التابع لدجانغو)
+│   ├── __init__.py
+│   ├── settings.py          ← إعدادات المشروع (تم تعديلها لدعم MySQL و .env و static)
+│   ├── urls.py              ← روابط المشروع الرئيسية
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── static/                  ← ملفات static العامة (CSS, JS, صور)
+│   └── css/
+│   └── js/
+│   └── images/
+│
+├── media/                   ← ملفات المستخدمين المرفوعة (صور، ملفات...)
+│
+├── manage.py                ← أداة إدارة Django
+└── .env                     ← معلومات الإداري + إعدادات قاعدة البيانات
+
+
+
+
+
+
+IBRA1234
+
+python manage.py runserver
+
+
+
+  أنشئ ترحيلات جديدة:1 
+
+python manage.py makemigrations accounts
+
+
+python manage.py makemigrations  
+python manage.py migrate 
+
+python manage.py makemigrations accounts
+
+python manage.py migrate       ثم طبّق التغييرات:2    
+
+
+
+
+
+
+DELETE FROM auth_user
+WHERE id = (
+    SELECT id FROM (
+        SELECT id FROM auth_user
+        ORDER BY id
+        LIMIT 1 OFFSET 1
+    ) AS sub
+);
+
+DESCRIBE accounts_teacher;
+
+
+لحذف جميع بيانات جدول في قاعدة بيانات
+
+DELETE FROM accounts_teacher;
+
+
+
+
+
+
+
+
+python manage.py makemigrations 
+python manage.py migrate 
+
+
+
+
+
+
+
+| 🏷️ اسم العمود    | 📄 الوصف                                      | 🧭 النوع المقترح          |
+| ----------------- | --------------------------------------------- | ------------------------- |
+| `id`              | رقم تسلسلي فريد لكل سجل                       | `INT AUTO_INCREMENT PK`   |
+| `student_id`      |         رقم الطالب                             | `INT` أو `VARCHAR`        |
+| `subject_id`      | اسم المادة الدراسية للأستاذ                    | `INT` أو `VARCHAR`        |
+| `grade`           | النقطة أو العلامة المحصل عليها                | `FLOAT` أو `DECIMAL(5,2)` |
+| `grade_type`      | نوع التقييم ( V /N.V /absent)                 | `VARCHAR(50)`             |
+| `semester`        | الشعبة (S1 مثلا)                            | `VARCHAR(20)`             |
+|resit_grade        |درجة الدورة الاستدراكية (إن وجدت)	         | FLOAT أو DECIMAL(5,2)
+|final_grade	    |المعدل النهائي للمادة بعد الاستدراكية (إن وجد)|	FLOAT أو DECIMAL(5,2)
+| `academic_year`   | السنة الدراسية (مثلاً: 2024/2025)             | `VARCHAR(10)`             |
+| `teacher_id`      | معرف الأستاذ الذي أدخل النتيجة                | `INT`                     |
+| `class_name`      | الدورة (   دورة استدراكية / دورة العادية)    | `VARCHAR(50)`             |
+| `comments`        | ملاحظات حول الدرجة                            | `TEXT`                    |
+| `created_at`      | تاريخ ووقت إضافة النتيجة                      | `DATETIME`                |
+| `updated_at`      | تاريخ آخر تعديل على النتيجة                   | `DATETIME`                |
+| `validation_date` | تاريخ تأكيد الدرجة                            | `DATE`                    |
+| `exam_code`       | رمز خاص بالامتحان بالمادة الأستاذ                   | `VARCHAR(20)`             |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| العمود           | النوع          | الوصف                                                   |
+| ---------------- | -------------- | ------------------------------------------------------- |
+| `title`          | `VARCHAR(255)` | عنوان الإعلان                                           |
+| `attachment`     | `VARCHAR(255)` | رابط أو اسم الملف المرفق (صورة أو PDF)                  |
+| `is_published`   | `BOOLEAN`      | هل تم نشر الإعلان؟ (للتحكم في جدولة النشر لاحقًا)       |
+| `content`        |                | محتوى إعلان                                         |
+
+| `views_count`    | `INT`          | عدد المشاهدات                                           |
+| `pinned`         | `BOOLEAN`      | هل هو مثبت في الأعلى؟                                   |
+| `priority_level` | `INT`          | مستوى الأولوية (مثلاً: 1 = عاجل، 2 = هام...)            |
+| `visible_until`  | `DATETIME`     | متى يتوقف عرض الإعلان تلقائيًا                          |
+| `notified`       | `BOOLEAN`      | هل تم إرسال إشعار به بالفعل؟                            |
+| `tags`           | `VARCHAR(255)` | كلمات مفتاحية أو تصنيفات (مثل: "امتحان، محاضرة، تنبيه") |
+| `year`           | `VARCHAR(10)`  | السنة الجامعية (اختياري: لربط الإعلان بسنة محددة)       |
+| `department`     | `VARCHAR(100)` | القسم أو الشعبة                                         |
+| `teacher_name`        | حفظ اسم الأستاذ عند نشر الإعلان، حتى لو تغير لاحقًا ملف الأستاذ |
+| `professor_ID`        |     معرف أستاذ |
+| `is_active`           | يمكن استخدامه لإخفاء إعلان دون حذفه (soft delete)               |
+| `last_modified`       | لتسجيل متى تم آخر تعديل على الإعلان                             |
+| `important_note`      | لتخزين ملاحظات إدارية على الإعلان دون عرضها للطلاب مباشرة       |
+
+

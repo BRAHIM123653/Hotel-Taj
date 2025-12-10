@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>إعلانات الأستاذ</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <style>
+      body {
+        background: #f0f2f5;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 20px 0;
+        color: #1c1e21;
+        text-align: right;
+      }
+
+      h2 {
+        max-width: 700px;
+        margin: 0 auto 20px;
+        font-weight: 600;
+        color: #1877f2;
+      }
+
+      .announcements-list {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .announcement-card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+        padding: 15px 20px;
+        border: 1px solid #dddfe2;
+        transition: box-shadow 0.2s ease;
+      }
+      .announcement-card:hover {
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+      }
+
+      .announcement-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .teacher-photo {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #1877f2;
+      }
+
+      .teacher-info h4 {
+        margin: 0 0 2px 0;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #050505;
+      }
+
+      .publish-date {
+        font-size: 0.8rem;
+        color: #65676b;
+      }
+
+      .announcement-title {
+        margin: 0 0 8px;
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: #1877f2; /* لون العنوان */
+      }
+
+      .announcement-content {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #050505;
+        white-space: pre-wrap;
+        margin-bottom: 12px;
+      }
+
+      .announcement-footer {
+        border-top: 1px solid #ccd0d5;
+        padding-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .tags {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* تلوين حسب نوع الإعلان */
+      .tag.type {
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        user-select: none;
+        border: 1px solid transparent;
+        font-weight: 600;
+      }
+      .tag.type.urgent {
+        background-color: #ffdddd;
+        color: #d93025;
+        border-color: #d93025;
+      }
+      .tag.type.general {
+        background-color: #d0e8ff;
+        color: #1877f2;
+        border-color: #1877f2;
+      }
+      .tag.type.exam {
+        background-color: #fff4e5;
+        color: #f2994a;
+        border-color: #f2994a;
+      }
+      .tag.type.default {
+        background-color: #e4e6eb;
+        color: #050505;
+        border-color: #ccd0d5;
+      }
+
+      .tag.audience {
+        background-color: #e4e6eb;
+        color: #050505;
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        user-select: none;
+        border: 1px solid #ccd0d5;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .actions button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        color: #65676b;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        padding: 6px 12px;
+        border-radius: 8px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .actions button i {
+        font-size: 1.1rem;
+      }
+
+      .actions button:hover {
+        background-color: #f2f2f2;
+        color: #1877f2;
+      }
+
+      /* للغة العربية */
+      html[dir="rtl"] .announcement-card {
+        text-align: right;
+      }
+      /* صندوق الرموز التعبيرية */
+      .emoji-picker {
+        position: absolute;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        padding: 8px 10px;
+        display: flex;
+        gap: 8px;
+        z-index: 1000;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .emoji-picker span {
+        font-size: 1.5rem;
+        transition: transform 0.1s ease;
+      }
+      .emoji-picker span:hover {
+        transform: scale(1.3);
+      }
+
+      /* موضع النسخ (نجعلها relative لتتمكن من احتواء emoji picker) */
+      .announcement-card {
+        position: relative;
+      }
+
+      .comments-section {
+        border-top: 1px solid #dddfe2;
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+
+      .existing-comments {
+        margin-bottom: 10px;
+      }
+
+      .comment {
+        padding: 6px 10px;
+        background: #f0f2f5;
+        border-radius: 8px;
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+      }
+
+      .no-comments {
+        color: #999;
+        font-size: 0.9rem;
+      }
+
+      .comment-form {
+        display: flex;
+        gap: 8px;
+      }
+
+      .comment-form input[type="text"] {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        font-size: 0.95rem;
+      }
+
+      .comment-form button {
+        background: #1877f2;
+        color: #fff;
+        border: none;
+        padding: 0 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>إعلانات الأستاذ</h2>
+
+    {% if announcements %}
+    <div class="announcements-list">
+      {% for ann in announcements %}
+      <article
+        class="announcement-card"
+        data-teacher-photo="{% if ann.created_by_teacher and ann.created_by_teacher.photo %}{{ ann.created_by_teacher.photo.url }}{% else %}/static/images/default_profile.png{% endif %}"
+      >
+        <header class="announcement-header">
+          {% if ann.created_by_teacher and ann.created_by_teacher.photo %}
+          <img
+            src="{{ ann.created_by_teacher.photo.url }}"
+            alt="صورة الأستاذ"
+            class="teacher-photo"
+          />
+          {% else %}
+          <img
+            src="/static/images/default_profile.png"
+            alt="صورة الأستاذ"
+            class="teacher-photo"
+          />
+          {% endif %}
+          <div class="teacher-info">
+            <h4>{{ ann.teacher_name|escape }}</h4>
+            <span class="publish-date"
+              >{{ ann.scheduled_publish|date:"d/m/Y H:i" }}</span
+            >
+          </div>
+        </header>
+
+        <h3 class="announcement-title">{{ ann.title|escape }}</h3>
+        <p class="announcement-content">{{ ann.content|linebreaksbr }}</p>
+
+        <footer class="announcement-footer">
+          <div class="tags">
+            <span
+              class="tag type {% if ann.type == 'urgent' %}urgent {% elif ann.type == 'general' %}general {% elif ann.type == 'exam' %}exam {% else %}default{% endif %}"
+              >{{ ann.get_type_display }}</span
+            >
+            <span class="tag audience">{{ ann.get_audience_display }}</span>
+          </div>
+          <div class="actions">
+            <button class="btn-like" aria-label="إعجاب">
+              <i class="fa-regular fa-thumbs-up"></i>إعجاب
+            </button>
+            <button class="btn-comment" aria-label="تعليق">
+              <i class="fa-regular fa-comment"></i>تعليق
+            </button>
+            <button class="btn-share" aria-label="مشاركة">
+              <i class="fa-solid fa-share"></i>مشاركة
+            </button>
+          </div>
+          <!-- صندوق الرموز التعبيرية -->
+          <div class="emoji-picker" style="display: none">
+            <span>👍</span>
+            <span>❤️</span>
+            <span>😂</span>
+            <span>😮</span>
+            <span>😢</span>
+            <span>👏</span>
+          </div>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>لا توجد إعلانات منشورة حتى الآن.</p>
+    {% endif %}
+
+    <!-- مودال المشاركة -->
+    <div
+      id="shareModal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+      "
+    >
+      <div
+        style="
+          background: #fff;
+          padding: 20px;
+          border-radius: 12px;
+          max-width: 320px;
+          text-align: center;
+          position: relative;
+        "
+      >
+        <p style="font-weight: bold; margin-bottom: 12px">
+          المرجو المعذرة، هذه هي وسيلة المشاركة المتوفرة حالياً. وشكراً.
+        </p>
+        <div id="modalImageContainer" style="margin-bottom: 12px"></div>
+        <button
+          id="saveBtn"
+          style="
+            background: #28a745;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            margin-right: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+          "
+        >
+          حفظ الصورة
+        </button>
+        <button
+          id="cancelBtn"
+          style="
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+          "
+        >
+          إلغاء
+        </button>
+      </div>
+    </div>
+
+    <!-- html2canvas من CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <script>
+      // التعامل مع زر المشاركة
+      document.querySelectorAll(".btn-share").forEach((button) => {
+        button.addEventListener("click", async (e) => {
+          const footer = e.target.closest("footer");
+          const card = footer.closest(".announcement-card");
+          const modal = document.getElementById("shareModal");
+          const modalImageContainer = document.getElementById(
+            "modalImageContainer"
+          );
+
+          modalImageContainer.innerHTML = "<p>جارٍ تجهيز لقطة الإعلان...</p>";
+          modal.style.display = "flex";
+
+          try {
+            const canvas = await html2canvas(card);
+            const img = document.createElement("img");
+            img.src = canvas.toDataURL("image/png");
+            img.style.maxWidth = "100%";
+            img.style.borderRadius = "8px";
+
+            modalImageContainer.innerHTML = ""; // نظف المحتوى
+            modalImageContainer.appendChild(img);
+
+            // زر الحفظ
+            document.getElementById("saveBtn").onclick = () => {
+              const link = document.createElement("a");
+              link.href = img.src;
+              link.download = "announcement.png";
+              link.click();
+            };
+
+            // زر الإلغاء
+            document.getElementById("cancelBtn").onclick = () => {
+              modal.style.display = "none";
+              modalImageContainer.innerHTML = "";
+            };
+          } catch (error) {
+            modalImageContainer.innerHTML =
+              "<p>حدث خطأ أثناء التقاط لقطة الشاشة.</p>";
+            console.error(error);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

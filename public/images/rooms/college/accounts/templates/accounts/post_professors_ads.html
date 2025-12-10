@@ -1,0 +1,1185 @@
+{% load static %} {% load list_filters %}
+
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نظام الإعلانات المتكامل - نسخة متطورة</title>
+
+    <!-- خط Cairo من Google -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* قاعدة أساسية */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Cairo", sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 0;
+        direction: rtl;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 15px;
+      }
+      .container {
+        max-width: 1100px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+        padding: 25px 35px 40px;
+        width: 100%;
+        position: relative;
+      }
+      h2 {
+        font-weight: 600;
+        margin-bottom: 25px;
+        font-size: 1.9rem;
+        color: #004085;
+        text-align: center;
+        user-select: none;
+        letter-spacing: 0.04em;
+        text-shadow: 1px 1px 2px #c3d7f7;
+      }
+      form label {
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 8px;
+        display: block;
+        user-select: none;
+        color: #555;
+        letter-spacing: 0.02em;
+      }
+      form select,
+      form textarea,
+      form input[type="file"],
+      form input[type="datetime-local"],
+      form input[type="text"] {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1.8px solid #b0bec5;
+        font-size: 1rem;
+        margin-bottom: 20px;
+        transition: border-color 0.3s ease;
+        background: #fdfdfd;
+        font-weight: 400;
+        font-family: "Cairo", sans-serif;
+        resize: vertical;
+      }
+      form select:focus,
+      form textarea:focus,
+      form input[type="file"]:focus,
+      form input[type="datetime-local"]:focus,
+      form input[type="text"]:focus {
+        outline: none;
+        border-color: #0d6efd;
+        box-shadow: 0 0 8px #b6d4fe;
+        background: #fff;
+      }
+      form textarea {
+        min-height: 120px;
+      }
+      button {
+        background-color: #0d6efd;
+        color: white;
+        padding: 14px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        box-shadow: 0 4px 12px rgb(13 110 253 / 0.4);
+        transition: background-color 0.25s ease, box-shadow 0.25s ease;
+        user-select: none;
+        width: 100%;
+      }
+      button:hover {
+        background-color: #084bcc;
+        box-shadow: 0 6px 18px rgb(8 75 204 / 0.7);
+      }
+      #show-announcements-btn {
+        background-color: #198754;
+        margin-top: 30px;
+        max-width: 220px;
+        align-self: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+      #show-announcements-btn:hover {
+        background-color: #136635;
+      }
+
+      /* بطاقات الإعلانات */
+      #announcements-container {
+        margin-top: 35px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+      }
+      .announcement-card {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgb(0 0 0 / 0.07);
+        padding: 20px 22px 25px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        user-select: text;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow-wrap: break-word;
+      }
+      .announcement-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgb(0 0 0 / 0.12);
+      }
+      .announcement-card[data-type="urgent"] {
+        border-left: 6px solid #dc3545;
+        background-color: #fef2f2;
+      }
+      .announcement-card[data-type="important"] {
+        border-left: 6px solid #0d6efd;
+        background-color: #e7f1ff;
+      }
+      .announcement-card[data-type="lecture"] {
+        border-left: 6px solid #198754;
+        background-color: #e8f5e9;
+      }
+      .announcement-card[data-type="other"] {
+        border-left: 6px solid #6c757d;
+        background-color: #f8f9fa;
+      }
+      .announcement-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        gap: 15px;
+        user-select: none;
+      }
+      .announcement-header img {
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border: 2px solid #0d6efd;
+        box-shadow: 0 2px 6px rgb(13 110 253 / 0.3);
+        user-select: none;
+      }
+      .announcement-header h4 {
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin: 0;
+        color: #212529;
+      }
+      .badge {
+        margin-left: auto;
+        padding: 5px 16px;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: white;
+        user-select: none;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+        text-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+        transition: background-color 0.3s ease;
+      }
+      .badge.urgent {
+        background-color: #dc3545;
+      }
+      .badge.important {
+        background-color: #0d6efd;
+      }
+      .badge.lecture {
+        background-color: #198754;
+      }
+      .badge.other {
+        background-color: #6c757d;
+      }
+      .announcement-content {
+        font-size: 1.1rem;
+        margin-bottom: 14px;
+        white-space: pre-wrap;
+        color: #212529;
+        line-height: 1.4;
+        letter-spacing: 0.03em;
+        user-select: text;
+      }
+      .announcement-footer {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: auto;
+        user-select: none;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+        text-align: left;
+        direction: ltr;
+        font-family: monospace;
+      }
+      .delete-btn {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: linear-gradient(135deg, #dc3545, #b02a37);
+        border: none;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 4px 8px; /* أقل حشو ليصبح أضيق */
+        font-size: 13px; /* أصغر حجم خط */
+        font-weight: 700;
+        user-select: none;
+        transition: background 0.3s ease, box-shadow 0.3s ease,
+          transform 0.2s ease;
+        box-shadow: 0 2px 8px rgba(220, 53, 69, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 1px 2px rgba(220, 53, 69, 0.5));
+        width: auto; /* عرض تلقائي حسب المحتوى */
+        min-width: 30px; /* عرض أدنى مناسب */
+        height: 28px; /* ارتفاع متناسق */
+      }
+
+      .delete-btn:hover {
+        background: linear-gradient(135deg, #a72b31, #7a1f23);
+        box-shadow: 0 4px 14px rgba(167, 43, 49, 0.95), 0 0 8px #a72b31;
+        transform: scale(1.1);
+      }
+
+      .delete-btn:active {
+        transform: scale(0.95);
+        box-shadow: 0 2px 10px rgba(167, 43, 49, 0.8);
+      }
+
+      .delete-btn:focus {
+        outline: 2px solid #ff6b6b;
+        outline-offset: 2px;
+      }
+
+      .edit-btn {
+        position: absolute;
+        top: 14px;
+        left: 60px; /* بجانب زر الحذف */
+        background: linear-gradient(135deg, #0d6efd, #0a58ca);
+        border: none;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 4px 8px;
+        font-size: 13px;
+        font-weight: 700;
+        user-select: none;
+        transition: background 0.3s ease, box-shadow 0.3s ease,
+          transform 0.2s ease;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 1px 2px rgba(13, 110, 253, 0.5));
+        width: auto;
+        min-width: 30px;
+        height: 28px;
+      }
+
+      .edit-btn:hover {
+        background: linear-gradient(135deg, #084298, #06357a);
+        box-shadow: 0 4px 14px rgba(13, 110, 253, 0.95), 0 0 8px #0d6efd;
+        transform: scale(1.1);
+      }
+
+      .edit-btn:active {
+        transform: scale(0.95);
+        box-shadow: 0 2px 10px rgba(13, 110, 253, 0.8);
+      }
+
+      .edit-btn:focus {
+        outline: 2px solid #6ea8fe;
+        outline-offset: 2px;
+      }
+
+      #show-announcements-btn {
+        background-color: #007bff; /* أزرق Bootstrap */
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #show-announcements-btn:hover {
+        background-color: #0056b3; /* أزرق أغمق عند المرور */
+      }
+
+      #show-announcements-btn i {
+        font-size: 1.2rem;
+      }
+
+      /* عرض الملفات المرفقة */
+      .file-list {
+        margin: 12px 0 20px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .file-list a,
+      .file-list img {
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+        user-select: none;
+        transition: box-shadow 0.25s ease;
+      }
+      .file-list a {
+        display: flex;
+        align-items: center;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+        color: #0d6efd;
+        background: #e7f1ff;
+        text-decoration: none;
+        border-radius: 10px;
+        gap: 8px;
+        box-shadow: 0 2px 6px rgb(13 110 253 / 0.3);
+        font-weight: 600;
+        user-select: text;
+        transition: background-color 0.3s ease;
+      }
+      .file-list a:hover {
+        background-color: #c9dcff;
+        box-shadow: 0 5px 20px rgb(13 110 253 / 0.6);
+      }
+      .file-list img {
+        max-width: 120px;
+        max-height: 90px;
+        object-fit: cover;
+        cursor: zoom-in;
+        transition: transform 0.3s ease;
+        border: 2px solid #0d6efd;
+      }
+      .file-list img:hover {
+        transform: scale(1.15);
+        box-shadow: 0 10px 20px rgb(13 110 253 / 0.5);
+        cursor: zoom-in;
+      }
+
+      /* فلاتر وشريط جانبي */
+      #filters {
+        background: #fefefe;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgb(0 0 0 / 0.1);
+        padding: 18px 25px;
+        margin-bottom: 30px;
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        user-select: none;
+      }
+      #filters > div {
+        flex: 1 1 220px;
+        min-width: 180px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      #filters label {
+        font-weight: 700;
+        color: #555;
+        font-size: 0.95rem;
+      }
+      #filters select,
+      #filters input[type="text"] {
+        padding: 10px 15px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 1.6px solid #b0bec5;
+        font-family: "Cairo", sans-serif;
+        transition: border-color 0.3s ease;
+        background: #fefefe;
+      }
+      #filters select:focus,
+      #filters input[type="text"]:focus {
+        outline: none;
+        border-color: #0d6efd;
+        box-shadow: 0 0 8px #b6d4fe;
+        background: #fff;
+      }
+
+      /* إشعار لحظي */
+      #notification {
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        background: #198754;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+        opacity: 0;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        z-index: 10000;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        user-select: none;
+        transform: translateX(50px);
+      }
+      #notification.show {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* زر فلترة قابل الإغلاق (شاشات صغيرة) */
+      #filter-toggle-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #0d6efd;
+        border: none;
+        color: white;
+        border-radius: 50%;
+        width: 56px;
+        height: 56px;
+        font-size: 28px;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgb(13 110 253 / 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10001;
+        user-select: none;
+      }
+      #filter-toggle-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px #b6d4fe;
+      }
+
+      /* Responsive */
+      @media (max-width: 800px) {
+        .container {
+          padding: 20px 20px 30px;
+        }
+        #filters {
+          flex-direction: column;
+          max-width: 350px;
+          position: fixed;
+          top: 80px;
+          right: -370px;
+          height: calc(100vh - 100px);
+          overflow-y: auto;
+          border-radius: 10px 0 0 10px;
+          box-shadow: 0 12px 28px rgb(0 0 0 / 0.3);
+          transition: right 0.35s ease;
+          z-index: 9999;
+        }
+        #filters.show {
+          right: 0;
+        }
+        #filter-toggle-btn {
+          display: flex;
+        }
+        #show-announcements-btn {
+          max-width: 100%;
+        }
+        #announcements-container {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" role="main" aria-label="نظام الإعلانات">
+      <!-- نموذج الإعلان -->
+      <h2>إدخال إعلان جديد</h2>
+
+      <form
+        id="announcement-form"
+        method="POST"
+        enctype="multipart/form-data"
+        autocomplete="off"
+        action="{% url 'post_professors_ads' %}"
+      >
+        {% csrf_token %}
+        <p id="form-desc" hidden>نموذج لإضافة إعلان جديد في النظام</p>
+
+        <label for="announcement-type">نوع الإعلان:</label>
+        <select id="announcement-type" name="announcement-type" required>
+          <option value="urgent">▼ إشعار عاجل</option>
+          <option value="important">إعلان هام من الأستاذ</option>
+          <option value="lecture">إعلان عن محاضرة جديدة</option>
+          <option value="other">إعلان من الأستاذ</option>
+        </select>
+
+        <label for="target-audience">الفئة المستهدفة:</label>
+        <select id="target-audience" name="target-audience" required>
+          <option value="students">طلاب</option>
+          <option value="admins">إداريون</option>
+          <option value="all">الجميع</option>
+        </select>
+
+        <div class="form-group">
+          <label for="semester">الفصل الدراسي</label>
+          <select
+            name="semester"
+            id="semester"
+            class="form-control"
+            onchange="updateSubjects()"
+          >
+            <option value="">اختر الفصل</option>
+            <option value="S1">الفصل الأول</option>
+            <option value="S2">الفصل الثاني</option>
+            <option value="S3">الفصل الثالث</option>
+            <option value="S4">الفصل الرابع</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="department">اختر المادة</label>
+          <select name="department" id="department" class="form-control">
+            <option value="">اختر مادة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="title">عنوان الإعلان:</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="مثال: محاضرة إضافية الأسبوع القادم"
+            maxlength="255"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="content">محتوى الإعلان:</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="5"
+            required
+            class="form-control"
+            placeholder="أدخل محتوى الإعلان هنا..."
+          ></textarea>
+        </div>
+
+        <label for="announcement-files">إرفاق ملفات (صور أو PDF):</label>
+        <input
+          type="file"
+          id="announcement-files"
+          name="announcement-files"
+          accept="image/*,.pdf"
+          multiple
+        />
+        <div id="file-previews" class="file-list" aria-live="polite"></div>
+
+        <label for="publish-date">تاريخ ووقت النشر (اختياري):</label>
+        <input type="datetime-local" id="publish-date" name="publish-date" />
+
+        <button type="submit">
+          إرسال الإعلان <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+
+      <!-- زر عرض الإعلانات -->
+      <button id="show-announcements-btn" aria-expanded="false">
+        إعداد إعلان <i class="fa-solid fa-eye"></i>
+      </button>
+
+      <a
+        href="{% url 'announcement_list_teacher' %}"
+        class="btn"
+        role="button"
+        aria-expanded="false"
+      >
+        عرض الإعلانات <i class="fa-solid fa-eye"></i>
+      </a>
+
+      <!-- قسم الفلاتر -->
+      <section id="filters" style="display: none">
+        <div>
+          <label for="filter-type">تصفية حسب نوع الإعلان:</label>
+          <select id="filter-type">
+            <option value="all">الكل</option>
+            <option value="urgent">إشعار عاجل</option>
+            <option value="important">إعلان هام</option>
+            <option value="lecture">محاضرة</option>
+            <option value="other">أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-audience">تصفية حسب الفئة:</label>
+          <select id="filter-audience">
+            <option value="all">الكل</option>
+            <option value="students">طلاب</option>
+            <option value="admins">إداريون</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort-order">ترتيب زمني:</label>
+          <select id="sort-order">
+            <option value="newest">الأحدث أولاً</option>
+            <option value="oldest">الأقدم أولاً</option>
+          </select>
+        </div>
+        <div>
+          <label for="search-announcements">بحث:</label>
+          <input
+            type="text"
+            id="search-announcements"
+            placeholder="ابحث عن إعلان أو اسم الأستاذ"
+          />
+        </div>
+      </section>
+
+      <!-- قائمة الإعلانات -->
+      <section
+        id="announcements-container"
+        style="display: none; margin-top: 30px"
+        aria-live="polite"
+      ></section>
+    </div>
+
+    <!-- زر الفلاتر الجانبي -->
+    <button id="filter-toggle-btn" aria-label="تبديل عرض الفلاتر">
+      <i class="fa-solid fa-filter"></i>
+    </button>
+
+    <!-- إشعار -->
+    <div id="notification" role="alert" aria-live="assertive"></div>
+
+    <!-- سكريبت -->
+
+    <script>
+      const teacher = {
+        name: "{{ teacher_name|escapejs }}",
+        photo: "{{ teacher_photo|escapejs }}",
+      };
+    </script>
+
+    <script>
+      let announcementsData = [];
+
+      const announcementFilesInput =
+        document.getElementById("announcement-files");
+      const filePreviewsDiv = document.getElementById("file-previews");
+      const showAnnouncementsBtn = document.getElementById(
+        "show-announcements-btn"
+      );
+      const filtersSection = document.getElementById("filters");
+      const announcementsContainer = document.getElementById(
+        "announcements-container"
+      );
+      const filterToggleBtn = document.getElementById("filter-toggle-btn");
+
+      // عرض معاينة الملفات
+      announcementFilesInput.addEventListener("change", () => {
+        filePreviewsDiv.innerHTML = "";
+        const files = announcementFilesInput.files;
+        for (let file of files) {
+          if (file.type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(file);
+            img.title = file.name;
+            img.alt = file.name;
+            img.loading = "lazy";
+            filePreviewsDiv.appendChild(img);
+          } else {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(file);
+            link.target = "_blank";
+            link.textContent = `📄 ${file.name}`;
+            link.style.color = "#0d6efd";
+            filePreviewsDiv.appendChild(link);
+          }
+        }
+      });
+
+      function escapeHtml(text) {
+        return text.replace(
+          /[&<>"']/g,
+          (m) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[m])
+        );
+      }
+
+      function renderFiles(files) {
+        if (!files || files.length === 0) return "";
+        return `
+          <div class="file-list">
+            ${files
+              .map((f) =>
+                f.type.startsWith("image/")
+                  ? `<img src="${f.url}" alt="${escapeHtml(f.name)}" />`
+                  : `<a href="${f.url}" target="_blank">📄 ${escapeHtml(
+                      f.name
+                    )}</a>`
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function getTypeLabel(type) {
+        switch (type) {
+          case "urgent":
+            return "عاجل";
+          case "general":
+            return "عام";
+          case "exam":
+            return "إمتحان";
+          default:
+            return "إعلان";
+        }
+      }
+
+      function renderAnnouncements() {
+        announcementsContainer.innerHTML = "";
+        const filterType = document.getElementById("filter-type").value;
+        const filterAudience = document.getElementById("filter-audience").value;
+        const sortOrder = document.getElementById("sort-order").value;
+        const search = document
+          .getElementById("search-announcements")
+          .value.toLowerCase();
+
+        const now = new Date();
+        let filtered = announcementsData.filter((a) => a.publishDate <= now);
+
+        if (filterType !== "all")
+          filtered = filtered.filter((a) => a.type === filterType);
+        if (filterAudience !== "all")
+          filtered = filtered.filter((a) => a.audience === filterAudience);
+        if (search)
+          filtered = filtered.filter(
+            (a) =>
+              a.content.toLowerCase().includes(search) ||
+              a.teacherName.toLowerCase().includes(search)
+          );
+
+        filtered.sort((a, b) =>
+          sortOrder === "newest"
+            ? b.publishDate - a.publishDate
+            : a.publishDate - b.publishDate
+        );
+
+        if (filtered.length === 0) {
+          announcementsContainer.innerHTML =
+            "<p style='text-align:center;'>لا توجد إعلانات.</p>";
+          return;
+        }
+
+        filtered.forEach((announcement) => {
+          const card = createAnnouncementCard(announcement);
+          announcementsContainer.appendChild(card);
+        });
+      }
+
+      function getAudienceLabel(audience) {
+        switch (audience) {
+          case "students":
+            return "طلاب";
+          case "admins":
+            return "إداريون";
+          case "all":
+            return "الجميع";
+          default:
+            return "غير محدد";
+        }
+      }
+
+      function getSemesterLabel(semester) {
+        switch (semester) {
+          case "S1":
+            return "الفصل الأول";
+          case "S2":
+            return "الفصل الثاني";
+          case "S3":
+            return "الفصل الثالث";
+          case "S4":
+            return "الفصل الرابع";
+          default:
+            return "-";
+        }
+      }
+
+      function getDepartmentLabel(semester, departmentCode) {
+        if (!semester || !departmentCode) return "-";
+        const subjects = subjectOptions[semester] || [];
+        const subject = subjects.find((s) => s.value === departmentCode);
+        return subject ? subject.text : "-";
+      }
+
+      function createAnnouncementCard(announcement) {
+        const card = document.createElement("article");
+        card.className = "announcement-card";
+        card.dataset.type = announcement.type;
+
+        card.innerHTML = `
+    <button class="delete-btn" onclick="deleteAnnouncement(${
+      announcement.id
+    })">×</button>
+    <button class="edit-btn" onclick="editAnnouncement(${
+      announcement.id
+    })" title="تعديل الإعلان">
+      <i class="fa-solid fa-pen-to-square"></i>
+    </button>
+    <div class="announcement-header">
+      <img src="${announcement.teacherPhoto}" alt="أستاذ" loading="lazy" />
+      <h4>${escapeHtml(announcement.teacherName)}</h4>
+      <span class="badge">${getTypeLabel(announcement.type)}</span>
+    </div>
+
+    <div class="announcement-content">${escapeHtml(announcement.content)}</div>
+
+    <div class="announcement-meta" style="
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 12px;
+      font-size: 0.9em;
+      color: #555;
+      flex-wrap: wrap;
+    ">
+      <div><strong>الفئة المستهدفة:</strong> ${getAudienceLabel(
+        announcement.audience
+      )}</div>
+      <div><strong>عنوان الإعلان:</strong> ${escapeHtml(
+        announcement.title || ""
+      )}</div>
+      <div><strong>نوع الإعلان:</strong> ${getTypeLabel(
+        announcement.type
+      )}</div>
+    </div>
+
+    ${renderFiles(announcement.files)}
+    <div class="announcement-footer" style="margin-top: 8px; font-size: 0.85em; color: #888;">
+      ${announcement.publishDate.toLocaleString("ar-EG")}
+    </div>
+  `;
+        return card;
+      }
+
+      function showNotification(message, color = "#198754") {
+        const notif = document.getElementById("notification");
+        notif.textContent = message;
+        notif.style.backgroundColor = color;
+        notif.classList.add("show");
+        setTimeout(() => notif.classList.remove("show"), 3500);
+      }
+
+      function editAnnouncement(id) {
+        const announcement = announcementsData.find((a) => a.id === id);
+        if (!announcement) return alert("الإعلان غير موجود");
+
+        const form = document.getElementById("announcement-form");
+
+        form["announcement-type"].value = announcement.type;
+        form["target-audience"].value = announcement.audience;
+        form["title"].value = announcement.title;
+        form["content"].value = announcement.content;
+        form["semester"].value = announcement.semester || "";
+        form["department"].value = announcement.department || "";
+        form["publish-date"].value = announcement.publishDate
+          .toISOString()
+          .slice(0, 16);
+
+        // إضافة حقل id إن لم يكن موجوداً
+        if (!form.querySelector("input[name='announcement-id']")) {
+          const hiddenIdInput = document.createElement("input");
+          hiddenIdInput.type = "hidden";
+          hiddenIdInput.name = "announcement-id";
+          form.appendChild(hiddenIdInput);
+        }
+        form["announcement-id"].value = id;
+
+        form.querySelector("button[type='submit']").textContent = "حفظ التعديل";
+        form.scrollIntoView({ behavior: "smooth" });
+      }
+
+      document
+        .getElementById("announcement-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const form = e.target;
+
+          // قراءة id الإعلان (إذا كان موجوداً)
+          const id = form["announcement-id"]?.value;
+
+          // القيم من الحقول
+          const type = form["announcement-type"].value;
+          const audience = form["target-audience"].value;
+          const content = form["content"].value.trim();
+          const title = form["title"]?.value.trim() || "";
+          const semester = form["semester"]?.value || "";
+          const department = form["department"].value || "";
+          const files = form["announcement-files"].files;
+          const publishDateInput = form["publish-date"].value;
+
+          if (!content) return alert("يرجى كتابة محتوى الإعلان");
+
+          // معالجة تاريخ النشر
+          let publishDate = publishDateInput
+            ? new Date(publishDateInput)
+            : new Date();
+          if (publishDate < new Date()) publishDate = new Date();
+
+          // إنشاء FormData لإرساله إلى الخادم
+          const formData = new FormData();
+          formData.append("type", type);
+          formData.append("audience", audience);
+          formData.append("title", title);
+          formData.append("content", content);
+          formData.append("semester", semester);
+          formData.append("department", department);
+          formData.append("publish_date", publishDate.toISOString());
+
+          for (let file of files) {
+            formData.append("files", file);
+          }
+
+          const url = id
+            ? `/api/edit-announcement/${id}/`
+            : `/api/post-announcement/`;
+
+          fetch(url, {
+            method: "POST",
+            body: formData,
+            headers: {
+              "X-CSRFToken": getCSRFToken(),
+            },
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.success) {
+                if (id) {
+                  // تعديل في البيانات المحلية
+                  const index = announcementsData.findIndex((a) => a.id == id);
+                  if (index !== -1) {
+                    announcementsData[index] = {
+                      ...announcementsData[index],
+                      type,
+                      audience,
+                      title,
+                      content,
+                      semester,
+                      publishDate,
+                      files:
+                        files.length > 0
+                          ? [...files].map((file) => ({
+                              name: file.name,
+                              type: file.type,
+                              url: URL.createObjectURL(file),
+                            }))
+                          : announcementsData[index].files,
+                    };
+                    showNotification("تم تعديل الإعلان!");
+                  }
+                } else {
+                  // إعلان جديد في الواجهة
+                  announcementsData.push({
+                    id: data.id, // تأكد أن الخادم يرجع id جديد
+                    type,
+                    audience,
+                    title,
+                    content,
+                    semester,
+                    publishDate,
+                    teacherName: teacher.name,
+                    teacherPhoto: teacher.photo,
+                    files: [...files].map((file) => ({
+                      name: file.name,
+                      type: file.type,
+                      url: URL.createObjectURL(file),
+                    })),
+                  });
+                  showNotification("تم إرسال الإعلان!");
+                }
+
+                renderAnnouncements();
+                form.reset();
+                if (form["announcement-id"]) {
+                  form["announcement-id"].value = "";
+                }
+              } else {
+                alert("فشل العملية: " + (data.error || ""));
+              }
+            })
+            .catch((err) => {
+              console.error("خطأ أثناء إرسال/تعديل الإعلان:", err);
+              alert("حدث خطأ غير متوقع.");
+            });
+
+          // إعادة تعيين النموذج
+          form.reset();
+          if (form["announcement-id"]) {
+            form["announcement-id"].value = "";
+          }
+
+          // إعادة تسمية زر الإرسال
+          form.querySelector("button[type='submit']").textContent =
+            "إرسال الإعلان";
+
+          // مسح المعاينة
+          filePreviewsDiv.innerHTML = "";
+          renderAnnouncements();
+
+          // إشعار إذا كانت التصاريح مفعّلة
+          if (
+            "Notification" in window &&
+            Notification.permission === "granted"
+          ) {
+            new Notification("إعلان جديد", { body: content.slice(0, 50) });
+          }
+        });
+
+      showAnnouncementsBtn.onclick = () => {
+        const visible = announcementsContainer.style.display === "block";
+        announcementsContainer.style.display = visible ? "none" : "block";
+        filtersSection.style.display = visible ? "none" : "flex";
+        showAnnouncementsBtn.innerHTML = visible
+          ? 'عرض الإعلانات <i class="fa-solid fa-eye"></i>'
+          : 'إخفاء الإعلانات <i class="fa-solid fa-eye-slash"></i>';
+
+        if (!visible) {
+          fetch("{% url 'get_teacher_announcements' %}")
+            .then((response) => response.json())
+            .then((data) => {
+              announcementsData = data.announcements.map((a) => ({
+                ...a,
+                publishDate: new Date(a.publishDate),
+              }));
+              renderAnnouncements();
+            })
+            .catch((error) => {
+              console.error("خطأ في جلب الإعلانات:", error);
+              announcementsContainer.innerHTML =
+                "<p style='text-align:center;'>حدث خطأ أثناء تحميل الإعلانات.</p>";
+            });
+        }
+      };
+
+      [
+        "filter-type",
+        "filter-audience",
+        "sort-order",
+        "search-announcements",
+      ].forEach((id) =>
+        document
+          .getElementById(id)
+          .addEventListener("input", renderAnnouncements)
+      );
+
+      filterToggleBtn.addEventListener("click", () => {
+        const isShown = filtersSection.style.display === "flex";
+        filtersSection.style.display = isShown ? "none" : "flex";
+      });
+
+      if ("Notification" in window && Notification.permission !== "granted") {
+        Notification.requestPermission();
+      }
+      function getCSRFToken() {
+        const name = "csrftoken";
+        const cookies = document.cookie.split(";");
+        for (let c of cookies) {
+          const [key, val] = c.trim().split("=");
+          if (key === name) return decodeURIComponent(val);
+        }
+        return "";
+      }
+    </script>
+
+    <script>
+      const subjectOptions = {
+        S1: [
+          { value: "GEO101", text: "جيومورفولوجيا عامة" },
+          { value: "RAT102", text: "قراءة وتحليل الخرائط الطبوغرافية" },
+          { value: "ISO103", text: "مدخل إلى علم الاجتماع" },
+          { value: "MMH104", text: "مدخل لدراسة تاريخ المغرب الوسيط" },
+        ],
+        S2: [
+          { value: "HIS201", text: "تاريخ أوروبا الوسيط" },
+          { value: "GEO202", text: "الجغرافيا المناخية" },
+          { value: "ANT203", text: "الأنثروبولوجيا الثقافية" },
+        ],
+        S3: [
+          { value: "SOC301", text: "علم الاجتماع الحضري" },
+          { value: "POL302", text: "مقدمة في العلوم السياسية" },
+        ],
+        S4: [
+          { value: "ECO401", text: "الاقتصاد الكلي" },
+          { value: "DEV402", text: "جغرافية التنمية" },
+        ],
+      };
+
+      function updateSubjects() {
+        const semester = document.getElementById("semester").value;
+        const departmentSelect = document.getElementById("department");
+
+        // مسح المواد الحالية
+        departmentSelect.innerHTML = '<option value="">اختر مادة</option>';
+
+        // ملء المواد بناءً على الفصل
+        if (subjectOptions[semester]) {
+          subjectOptions[semester].forEach((subject) => {
+            const option = document.createElement("option");
+            option.value = subject.value;
+            option.textContent = subject.text;
+            departmentSelect.appendChild(option);
+          });
+        }
+      }
+
+      document
+        .getElementById("target-audience")
+        .addEventListener("change", function () {
+          const targetAudience = this.value;
+          const semesterSelect = document.getElementById("semester");
+          const departmentSelect = document.getElementById("department");
+
+          if (targetAudience === "all" || targetAudience === "admins") {
+            semesterSelect.value = "";
+            departmentSelect.value = "";
+            semesterSelect.disabled = true;
+            departmentSelect.disabled = true;
+          } else {
+            semesterSelect.disabled = false;
+            departmentSelect.disabled = false;
+          }
+        });
+
+      // تفعيل التحقق عند تحميل الصفحة
+      window.addEventListener("DOMContentLoaded", () => {
+        const event = new Event("change");
+        document.getElementById("target-audience").dispatchEvent(event);
+      });
+    </script>
+  </body>
+</html>

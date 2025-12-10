@@ -1,0 +1,430 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-translate="548">لوحة التحكم للطالب</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link rel="shortcut icon" href="static/images/BFG.jpg" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="{% static 'css/stu_dashboard.css' %}" />
+  </head>
+
+  <body data-page-group="group2">
+    <div class="header">
+      <!-- استبدال الأيقونة بالصورة التي تم تحميلها من الجلسة -->
+
+      <img
+        id="profile-image-header"
+        src="{{ profile_image }}"
+        alt="Profile Image"
+        style="width: 50px; height: 50px; border-radius: 50%; cursor: pointer"
+        onclick="toggleProfileMenu(event)"
+      />
+
+      <h1>
+        <i class="fas fa-university"></i>
+        <span data-translate="568">مرحبا بك في موقع شعبة الجغرافيا</span>
+      </h1>
+
+      <button id="menu-btn" class="btn">☰</button>
+    </div>
+    <section class="main-section">
+      <div class="buttons-container">
+        <a href="{% url 'AAAAA' %}" class="btn"
+          ><i class="fas fa-book"></i>
+          <span data-translate="475">الدروس</span>
+        </a>
+        <a href="{% url 'Login_tudent_space' %}" class="btn"
+          ><i class="fas fa-graduation-cap"></i>
+          <span data-translate="521">النقط</span>
+        </a>
+
+        <a href="{% url 'Quick_entry_points' %}" class="btn"
+          ><i class="fas fa-user"></i>
+          <span data-translate="476">فضاء الطالب</span>
+        </a>
+        <a href="{% url 'coun' %}" class="btn"
+          ><i class="fas fa-bullhorn"></i>
+          <span data-translate="164">نضرة عامة</span>
+        </a>
+        <a href="{% url 'control' %}" class="btn"
+          ><i class="fas fa-user"></i>
+          <span data-translate="246">لوحة التحكم</span>
+        </a>
+        <a href="#" id="openContactModal" class="btn">
+          <i class="fas fa-upload"></i>
+          <span data-translate="538">التواصل</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="profile-container" id="profile-container">
+      <div class="loading" id="loading" data-translate="540">
+        جاري التحميل...
+      </div>
+
+      <div class="profile-image-wrapper" onclick="openFileInput()">
+        <img
+          id="profile-image"
+          class="profile-image"
+          src="{{ profile_image }}"
+          alt="Profile Image"
+        />
+        <div class="camera-icon"><i class=""></i></div>
+      </div>
+
+      <!-- نموذج رفع الصورة -->
+
+      <form
+        id="upload-form"
+        method="POST"
+        enctype="multipart/form-data"
+        style="display: none"
+        onsubmit="event.preventDefault();"
+      >
+        <input type="file" id="file-input" name="image" accept="image/*" />
+      </form>
+
+      <div class="suggested-images">
+        <img
+          src="/static/images/1.png"
+          alt="صورة مقترحة 1"
+          onclick="selectSuggestedImage(this.src)"
+        />
+        <img
+          src="/static/images/2.png"
+          alt="صورة مقترحة 2"
+          onclick="selectSuggestedImage(this.src)"
+        />
+        <img
+          src="/static/images/3.png"
+          alt="صورة مقترحة 3"
+          onclick="selectSuggestedImage(this.src)"
+        />
+      </div>
+      <button class="more-button" onclick="openModal()">
+        <i class="fas fa-ellipsis-h"></i>
+      </button>
+      <button
+        class="info-button"
+        onclick="location.href='{% url 'student_account' %}'"
+      >
+        <i class="fas fa-user"></i>
+        <span data-translate="541">المعلومات الشخصية</span>
+      </button>
+      <button class="info-button" onclick="goToPassword()">
+        <i class="fas fa-lock"></i>
+        <span data-translate="542">تغيير كلمة المرور</span>
+      </button>
+
+      <div class="modal" id="suggestedModal">
+        <div class="modal-close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </div>
+        <div class="modal-content">
+          <div class="modal-images">
+            <img
+              src="/static/images/image_account/4.png"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/image_account/5.png"
+              onclick="selectSuggestedImage(this.src)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="contactTypeModal" class="modal" style="display: none">
+      <div class="modal-content text-center">
+        <h3><i class="fas fa-envelope-open-text"></i> اختر نوع التواصل</h3>
+        <div class="d-flex flex-column gap-2 mt-3">
+          <a
+            href="{% url 'communicate_students' %}"
+            class="btn btn-outline-primary"
+          >
+            <i class="fas fa-user-graduate me-2"></i> التواصل مع الطلبة
+          </a>
+          <a
+            href="{% url 'communicate_professors' %}"
+            class="btn btn-outline-success"
+          >
+            <i class="fas fa-chalkboard-teacher me-2"></i> التواصل مع الأساتذة
+          </a>
+          <a
+            href="{% url 'communicate_admin' %}"
+            class="btn btn-outline-warning"
+          >
+            <i class="fas fa-building me-2"></i> تواصل مع إداري
+          </a>
+        </div>
+        <button
+          class="btn btn-secondary mt-3"
+          onclick="document.getElementById('contactTypeModal').style.display='none'"
+        >
+          <i class="fas fa-times"></i> إغلاق
+        </button>
+      </div>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+      <button id="close-btn" class="close-btn">&times;</button>
+      <a href="#" id="settings-btn" class="menu-item"
+        ><i class="fas fa-cog"></i>
+        <span data-translate="480">الإعدادات</span>
+      </a>
+      <a href="#" id="about-btn" class="menu-item"
+        ><i class="fas fa-info-circle"></i>
+        <span data-translate="481">حول</span>
+      </a>
+      <a href="#" id="report-issue-btn" class="menu-item"
+        ><i class="fas fa-exclamation-circle"></i>
+        <span data-translate="482">الإبلاغ عن مشكلة</span>
+      </a>
+    </div>
+
+    <div id="settings-menu" class="sub-menu">
+      <button id="back-btn" class="close-btn">&larr;</button>
+      <a href="#" id="background-btn" class="menu-item"
+        ><i class="fas fa-image"></i>
+        <span data-translate="483">الخلفية</span>
+      </a>
+      <a href="#" id="language-btn" class="menu-item"
+        ><i class="fas fa-language"></i>
+        <span data-translate="484">اللغة</span>
+      </a>
+      <a href="#" id="font-size-btn" class="menu-item"
+        ><i class="fas fa-text-height"></i>
+        <span data-translate="485">حجم الخط</span>
+      </a>
+      <a href="#" id="font-style-btn" class="menu-item"
+        ><i class="fas fa-font"></i>
+        <span data-translate="486"> تنسيق الخط</span>
+      </a>
+      <a href="#" id="font-style-btns" class="menu-item"
+        ><i class="fas fa-font"></i>
+        <span data-translate="487">إعادة التعيين</span>
+      </a>
+    </div>
+
+    <div id="background-settings" class="background-settings">
+      <button class="close-popup" id="close-background-popup">&times;</button>
+      <h3 data-translate="488">الخلفيات الرئيسية</h3>
+      <button
+        data-translate="490"
+        class="color-btn white"
+        onclick="changeMainBackground('white')"
+      >
+        أبيض
+      </button>
+      <button
+        data-translate="491"
+        class="color-btn black"
+        onclick="changeMainBackground('black')"
+      >
+        أسود
+      </button>
+
+      <h3 data-translate="489">الخلفيات الثانوية</h3>
+      <button
+        data-translate="492"
+        class="color-btn blue"
+        onclick="changeSecondaryBackground('lightblue')"
+      >
+        أزرق مفتوح
+      </button>
+      <button
+        data-translate="493"
+        class="color-btn green"
+        onclick="changeSecondaryBackground('lightgreen')"
+      >
+        أخضر مفتوح
+      </button>
+      <button
+        data-translate="494"
+        class="color-btn pink"
+        onclick="changeSecondaryBackground('rgb(255, 39, 112)')"
+      >
+        وردي
+      </button>
+    </div>
+
+    <div id="language-settings" class="language-settings">
+      <h3 data-translate="495">اختر اللغة</h3>
+      <button class="close-popup" id="close-language-popup">&times;</button>
+      <button
+        class="lang-btn"
+        onclick="changeLanguage('ar')"
+        data-translate="472"
+      >
+        العربية
+      </button>
+      <button
+        class="lang-btn"
+        onclick="changeLanguage('en')"
+        data-translate="473"
+      >
+        English
+      </button>
+      <button
+        class="lang-btn"
+        onclick="changeLanguage('fr')"
+        data-translate="474"
+      >
+        Français
+      </button>
+    </div>
+
+    <!-- قائمة الإعدادات الخاصة بحجم الخط -->
+    <div id="font-size-settings" class="background-settings">
+      <h3 data-translate="485">حجم الخط</h3>
+      <button class="close-popup" id="close-size-popup">&times;</button>
+      <button
+        data-translate="497"
+        class="color-btn"
+        onclick="changeFontSize('small')"
+      >
+        صغير
+      </button>
+      <button
+        data-translate="498"
+        class="color-btn"
+        onclick="changeFontSize('medium')"
+      >
+        متوسط
+      </button>
+      <button
+        data-translate="499"
+        class="color-btn"
+        onclick="changeFontSize('large')"
+      >
+        كبير
+      </button>
+    </div>
+
+    <!-- قائمة الإعدادات الخاصة بتنسيق الخط -->
+    <div id="font-style-settings" class="background-settings">
+      <h3 data-translate="500">تنسيق الخط</h3>
+      <button class="close-popup" id="close-style-popup">&times;</button>
+      <button
+        data-translate="501"
+        class="color-btn"
+        onclick="changeFontStyle('serif')"
+      >
+        خط سيريف
+      </button>
+      <button
+        data-translate="502"
+        class="color-btn"
+        onclick="changeFontStyle('sans-serif')"
+      >
+        خط سانس سيريف
+      </button>
+      <button
+        data-translate="503"
+        class="color-btn"
+        onclick="changeFontStyle('monospace')"
+      >
+        خط مونو
+      </button>
+    </div>
+
+    <!-- نافذة "حول" -->
+    <div id="about-popup" class="popup">
+      <div class="popup-content">
+        <button class="close-popup" id="close-about-popup">&times;</button>
+        <h3 data-translate="504">حول الموقع</h3>
+        <p data-translate="505">
+          .موقع إلكتروني يقدم خدمات تعليمية وأكاديمية لطلاب الكلية
+        </p>
+      </div>
+    </div>
+
+    <!-- نافذة "الإبلاغ عن مشكلة" -->
+    <div id="report-popup" class="popup">
+      <div class="popup-content">
+        <button class="close-popup" id="close-report-popup">&times;</button>
+        <h3 data-translate="482">الإبلاغ عن مشكلة</h3>
+        <textarea
+          data-translate="547"
+          placeholder="اكتب مشكلتك هنا..."
+        ></textarea>
+        <button data-translate="401" id="send-issue-btn">إرسال</button>
+      </div>
+    </div>
+
+    <!-- نافذة منبثقة لوسائل التواصل الاجتماعي -->
+    <div id="contact-popup" class="contact-popup">
+      <div class="popup-content">
+        <button class="close-popup" id="close-contact-popup">&times;</button>
+        <h3 data-translate="509">للتواصل معنا</h3>
+        <a href="https://wa.me/1234567890" class="contact-item" target="_blank"
+          ><i class="fab fa-whatsapp"></i> WhatsApp</a
+        >
+        <a href="mailto:email@example.com" class="contact-item" target="_blank"
+          ><i class="fas fa-envelope"></i> Emai</a
+        >
+        <a href="https://t.me/username" class="contact-item" target="_blank"
+          ><i class="fab fa-telegram-plane"></i> Telegram</a
+        >
+        <a
+          href="https://www.instagram.com/username"
+          class="contact-item"
+          target="_blank"
+          ><i class="fab fa-instagram"></i> Instagram</a
+        >
+        <a href="fax:+123456789" class="contact-item" target="_blank"
+          ><i class="fas fa-fax"></i> Fax</a
+        >
+      </div>
+    </div>
+
+    <footer>
+      <p data-translate="511">
+        &copy; 2025 كلية الجغرافيا. جميع الحقوق محفوظة.
+        <a href="#" data-translate="535">الشروط والأحكام</a>
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const openContactModal = document.getElementById("openContactModal");
+        const contactTypeModal = document.getElementById("contactTypeModal");
+
+        if (openContactModal) {
+          openContactModal.addEventListener("click", function (e) {
+            e.preventDefault();
+            contactTypeModal.style.display = "block";
+          });
+        }
+      });
+    </script>
+    <script src="static/js/stu_dashboard.js"></script>
+  </body>
+</html>

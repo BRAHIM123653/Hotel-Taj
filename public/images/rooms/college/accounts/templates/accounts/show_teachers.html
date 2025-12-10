@@ -1,0 +1,516 @@
+{% load custom_filters %} {% load static %}
+
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>قائمة الأساتذة</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #1e2a38, #343a40);
+        color: #eee;
+        min-height: 100vh;
+        padding: 30px 20px;
+        direction: rtl;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 700;
+        font-size: 2.5rem;
+        color: #00ffc1;
+        text-shadow: 0 0 10px #00ffc1aa;
+      }
+
+      a.back-button {
+        display: inline-block;
+        margin-bottom: 25px;
+        padding: 12px 28px;
+        background-color: #00ffc1;
+        color: #1e2a38;
+        font-weight: 600;
+        border-radius: 30px;
+        text-decoration: none;
+        box-shadow: 0 0 15px #00ffc1bb;
+        transition: background-color 0.3s ease;
+      }
+
+      a.back-button:hover {
+        background-color: #00cca1;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 12px;
+      }
+
+      thead th {
+        background-color: #00ffc1;
+        color: #1e2a38;
+        font-weight: 700;
+        padding: 14px 15px;
+        font-size: 1rem;
+        border-radius: 10px;
+      }
+
+      tbody tr {
+        background-color: #22303a;
+        box-shadow: 0 0 10px #00ffc166;
+        border-radius: 12px;
+        transition: background-color 0.3s ease;
+      }
+
+      tbody tr:hover {
+        background-color: #00ffc122;
+        cursor: pointer;
+      }
+
+      tbody td {
+        padding: 14px 10px;
+        text-align: center;
+        vertical-align: middle;
+        color: #d1d1d1;
+        font-weight: 500;
+      }
+
+      /* زر المزيد */
+      .more-btn {
+        font-size: 1.5rem;
+        color: #00ffc1;
+        border: none;
+        background: none;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .more-btn:hover {
+        color: #00cca1;
+      }
+
+      /* تفاصيل الأستاذ */
+      .details-row {
+        display: none;
+        background: #142129;
+        color: #a0f0d0;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 0 15px #00ffc177;
+      }
+
+      .details-row td {
+        padding: 20px 30px;
+        text-align: right;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #a0f0d0;
+      }
+
+      .details-row img {
+        border-radius: 12px;
+        box-shadow: 0 0 15px #00ffc188;
+        margin-top: 10px;
+        max-width: 140px;
+        height: auto;
+      }
+
+      /* أزرار تعديل وحذف */
+      .action-btn {
+        padding: 8px 20px;
+        margin: 8px 6px;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        color: #1e2a38;
+        cursor: pointer;
+        box-shadow: 0 0 10px #00ffc1bb;
+        transition: background-color 0.3s ease;
+      }
+
+      .edit-btn {
+        background-color: #28a745;
+      }
+
+      .edit-btn:hover {
+        background-color: #1f7c33;
+      }
+
+      .delete-btn {
+        background-color: #dc3545;
+      }
+
+      .delete-btn:hover {
+        background-color: #a92a2a;
+      }
+
+      /* زر إدخال مادة جديدة */
+      .new-assignment-btn {
+        background-color: #007bff;
+        color: #fff;
+      }
+
+      .new-assignment-btn:hover {
+        background-color: #0056b3;
+      }
+
+      /* نموذج المادة الجديدة */
+      .assignment-form {
+        margin-top: 15px;
+        padding: 20px 30px;
+        background: #1b2b38;
+        border-radius: 15px;
+        box-shadow: inset 0 0 10px #00ffc1aa;
+        color: #a0f0d0;
+      }
+
+      .assignment-form label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+
+      .assignment-form input {
+        width: 100%;
+        padding: 8px 12px;
+        margin-bottom: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #22303a;
+        color: #eee;
+        font-size: 1rem;
+      }
+
+      .assignment-form button {
+        margin-top: 10px;
+        width: 100%;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .assignment-form a.btn-info {
+        display: inline-block;
+        margin-top: 12px;
+        background-color: #17a2b8;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        text-decoration: none;
+        box-shadow: 0 0 10px #17a2b8aa;
+        transition: background-color 0.3s ease;
+      }
+
+      .assignment-form a.btn-info:hover {
+        background-color: #117a8b;
+      }
+
+      /* روابط التواصل الاجتماعي */
+      .social-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: #00ffc1;
+        font-weight: 600;
+        text-decoration: underline;
+        transition: color 0.3s ease;
+      }
+
+      .social-link:hover {
+        color: #00cca1;
+      }
+
+      /* Responsive */
+      @media (max-width: 1000px) {
+        body {
+          padding: 20px 10px;
+        }
+        table,
+        tbody tr,
+        thead th,
+        tbody td {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 650px) {
+        thead th,
+        tbody td {
+          padding: 10px 6px;
+          font-size: 0.85rem;
+        }
+        .action-btn {
+          padding: 6px 14px;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h2>قائمة الأساتذة</h2>
+    <a href="{% url 'add_teacher' %}" class="back-button"
+      >⬅️ العودة لإضافة أستاذ</a
+    >
+
+    <table>
+      <thead>
+        <tr>
+          <th>الاسم</th>
+          <th>البريد الإلكتروني</th>
+          <th>الدور الوظيفي</th>
+          <th>المستوى</th>
+          <th>التخصص</th>
+          <th>المادة</th>
+          <th>رمز المادة</th>
+          <th>الجامعة</th>
+          <th>الحالة</th>
+          <th>المزيد</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for teacher in teachers %}
+        <tr>
+          <td>{{ teacher.name }} {{ teacher.second_name }}</td>
+          <td>{{ teacher.email }}</td>
+          <td>{{ teacher|get_display:"role" }}</td>
+          <td>{{ teacher|get_display:"level" }}</td>
+          <td>{{ teacher|get_display:"specialization" }}</td>
+          <td>{{ teacher.subject }}</td>
+          <td>{{ teacher.subject_code }}</td>
+          <td>{{ teacher|get_display:"university" }}</td>
+          <td>{{ teacher|get_display:"account_status" }}</td>
+          <td>
+            <button
+              class="more-btn"
+              title="عرض التفاصيل"
+              onclick="toggleDetails('details-{{ forloop.counter }}')"
+            >
+              ⋮
+            </button>
+          </td>
+        </tr>
+
+        <tr id="details-{{ forloop.counter }}" class="details-row">
+          <td colspan="10" style="text-align: right">
+            <strong>رقم البطاقة:</strong> {{ teacher.id_card }}<br />
+            <strong>رقم الموظف:</strong> {{ teacher.employee_number }}<br />
+            <strong>معرّف المستخدم:</strong> {{ teacher.professor_ID }}<br />
+            <strong>جهة الاتصال:</strong> {{ teacher.contact }}<br />
+            <strong>تاريخ الميلاد:</strong> {{ teacher.dob }}<br />
+            <strong>العنوان:</strong> {{ teacher.address }}<br />
+            <strong>المدينة:</strong> {{ teacher.ville }}<br />
+            <strong>الفصل الدراسي:</strong> {{ teacher.semester }}<br />
+            <strong>السنة:</strong> {{ teacher.year }}<br />
+            <strong>المسلك:</strong> {{ teacher|get_display:"branch" }}<br />
+
+            <strong>الصورة:</strong><br />
+            {% if teacher.photo %}
+            <img src="{{ teacher.photo.url }}" alt="صورة الأستاذ" />
+            {% else %} لا توجد صورة {% endif %}
+            <br />
+
+            <strong>الجنس:</strong> {{ teacher|get_display:"gender" }}<br />
+            <strong>الجنسية:</strong> {{ teacher|get_display:"nationality" }}<br />
+            الحالة الاجتماعية: {{ teacher.marital_status }}<br />
+            <strong>الدرجة العلمية:</strong> {{ teacher.degree }}<br />
+            <strong>تاريخ التوظيف:</strong> {{ teacher.hire_date }}<br />
+            <strong>نوع التوظيف:</strong> {{ teacher.employment_type }}<br />
+            <strong>طريقة التدريس:</strong> {{ teacher.teaching_mode }}<br />
+            <strong>لغة التدريس:</strong> {{ teacher.teaching_language }}<br />
+            <strong>آخر تسجيل دخول:</strong>
+            {{ teacher.last_login|date:"Y-m-d H:i" | default:"-" }}<br />
+            <strong>تاريخ الإنشاء:</strong> {{ teacher.created_at }}<br />
+            <strong>آخر تعديل:</strong> {{ teacher.updated_at }}<br />
+            <strong>ملاحظات:</strong> {{ teacher.notes }}<br />
+            <strong>مشرف على:</strong> {{ teacher.supervisor_for }}<br />
+            <strong>مجال البحث:</strong> {{ teacher.research_area }}<br />
+
+            {% if teacher.social_links %}
+            <a
+              href="{{ teacher.social_links }}"
+              target="_blank"
+              class="social-link"
+              >رابط التواصل الاجتماعي</a
+            >
+            {% else %} - {% endif %}
+
+            <div style="margin-top: 20px; text-align: center">
+              <a href="{% url 'edit_teacher' teacher.id %}">
+                <button class="action-btn edit-btn">تعديل</button>
+              </a>
+              <a
+                href="{% url 'delete_teacher' teacher.id %}"
+                onclick="return confirm('هل أنت متأكد من الحذف؟');"
+              >
+                <button class="action-btn delete-btn">حذف</button>
+              </a>
+
+              <button
+                class="action-btn new-assignment-btn"
+                onclick="toggleForm('form-{{ teacher.id }}')"
+              >
+                ➕ إدخال مادة جديدة
+              </button>
+            </div>
+
+            <div
+              id="form-{{ teacher.id }}"
+              class="assignment-form"
+              style="display: none"
+            >
+              <form
+                method="post"
+                action="{% url 'add_assignment' teacher.id %}"
+              >
+                {% csrf_token %}
+
+                <!-- معرف الأستاذ (user_id) -->
+
+                <!-- الفصل الدراسي -->
+                <label>الفصل الدراسي:</label>
+                <input
+                  type="text"
+                  name="semester"
+                  placeholder="أدخل الفصل الدراسي (مثلاً: الدورة الأولى)"
+                  required
+                />
+
+                <!-- اختيار المسار -->
+                <label>المسار:</label>
+                <select name="track" required>
+                  <option value="">-- اختر المسار --</option>
+                  <option value="environment_path">مسار التهيئة</option>
+                  <option value="planning_path">مسار البيئة</option>
+                </select>
+
+                <!-- المادة -->
+                <label>المادة:</label>
+                <input
+                  type="text"
+                  name="subject"
+                  placeholder="أدخل اسم المادة"
+                  required
+                />
+
+                <!-- رمز المادة -->
+                <label>رمز المادة:</label>
+                <input
+                  type="text"
+                  name="subject_code"
+                  placeholder="أدخل رمز المادة"
+                  required
+                />
+
+                <!-- السنة -->
+                <label>السنة:</label>
+                <input type="text" name="year" required />
+
+                <!-- عدد الساعات المعتمدة -->
+                <label>عدد الساعات المعتمدة:</label>
+                <input type="number" name="credits" min="0" required />
+
+                <!-- المجموعة/القسم -->
+                <label>المجموعة/القسم:</label>
+                <input type="text" name="group" />
+
+                <button type="submit" class="action-btn edit-btn">
+                  💾 حفظ المادة
+                </button>
+              </form>
+
+              <a
+                href="{% url 'teacher_assignments' teacher.id %}"
+                class="btn-info"
+                >📚 عرض مواد الأستاذ</a
+              >
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <script>
+      // إظهار / إخفاء نموذج أو صف التفاصيل
+      function toggleForm(id) {
+        const form = document.getElementById(id);
+        form.style.display = form.style.display === "none" ? "block" : "none";
+      }
+
+      function toggleDetails(id) {
+        const row = document.getElementById(id);
+        row.style.display =
+          row.style.display === "none" || row.style.display === ""
+            ? "table-row"
+            : "none";
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // عند تغيير الفصل
+        document
+          .querySelectorAll(".semester-select")
+          .forEach((semesterSelect) => {
+            semesterSelect.addEventListener("change", function () {
+              const teacherId = this.dataset.teacherId;
+              const semester = this.value;
+
+              const subjectSelect = document.querySelector(
+                `.subject-select[data-teacher-id="${teacherId}"]`
+              );
+              const subjectCodeInput = document.querySelector(
+                `.subject-code-input[data-teacher-id="${teacherId}"]`
+              );
+
+              subjectSelect.innerHTML = '<option value="">اختر المادة</option>';
+              subjectCodeInput.value = "";
+
+              if (!semester) return;
+
+              fetch(`{% url 'ajax_load_subjects' %}?semester=${semester}`)
+                .then((response) => response.json())
+                .then((data) => {
+                  data.subjects.forEach((subject) => {
+                    const option = document.createElement("option");
+                    option.value = subject.id;
+                    option.textContent = subject.name;
+                    option.dataset.code = subject.code;
+                    subjectSelect.appendChild(option);
+                  });
+                });
+            });
+          });
+
+        // عند تغيير المادة
+        document
+          .querySelectorAll(".subject-select")
+          .forEach((subjectSelect) => {
+            subjectSelect.addEventListener("change", function () {
+              const teacherId = this.dataset.teacherId;
+              const subjectCodeInput = document.querySelector(
+                `.subject-code-input[data-teacher-id="${teacherId}"]`
+              );
+              const selectedOption = this.options[this.selectedIndex];
+
+              if (selectedOption && selectedOption.dataset.code) {
+                subjectCodeInput.value = selectedOption.dataset.code;
+              } else {
+                subjectCodeInput.value = "";
+              }
+            });
+          });
+      });
+    </script>
+  </body>
+</html>

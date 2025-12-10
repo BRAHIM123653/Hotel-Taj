@@ -1,0 +1,82 @@
+<!-- templates/accounts/error.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>خطأ في الصفحة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Cairo", sans-serif;
+        background: linear-gradient(to right, #f44336, #e53935);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .container {
+        background-color: rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%;
+      }
+
+      .icon {
+        font-size: 60px;
+        margin-bottom: 15px;
+      }
+
+      .message {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .error-details {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 14px;
+        direction: ltr;
+        text-align: left;
+        word-wrap: break-word;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #fff;
+        color: #d32f2f;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s ease;
+      }
+
+      .back-button:hover {
+        background-color: #ffebee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="icon">⚠️</div>
+      <div class="message">حدث خطأ غير متوقع!</div>
+      <div class="error-details">{{ error }}</div>
+      <a class="back-button" href="javascript:history.back()">🔙 عودة</a>
+    </div>
+  </body>
+</html>

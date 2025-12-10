@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>تسجيل الدخول - موقع الكلية</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: #f5f7fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .login-container {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        text-align: center;
+      }
+      .login-container img {
+        width: 120px;
+        margin-bottom: 20px;
+      }
+      .login-container h2 {
+        margin-bottom: 25px;
+        color: #333;
+      }
+      form input[type="email"],
+      form input[type="password"] {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+      form button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      form button:hover {
+        background-color: #0056b3;
+      }
+      .error-msg {
+        color: red;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <img src="{% static 'images/logo.png' %}" alt="شعار الكلية" />
+      <h2>تسجيل الدخول</h2>
+
+      {% if error %}
+      <div class="error-msg">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %} {{ form.email.label_tag }}<br />
+        {{ form.email }}<br />
+
+        {{ form.password.label_tag }}<br />
+        {{ form.password }}<br />
+
+        <button type="submit">دخول</button>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,713 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>صفحة الأستاذ</title>
+
+    <!-- CSS الموقع -->
+
+    <!-- خط Google Cairo -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome من CDN -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <!-- CSS لوحة الأستاذ -->
+    <link rel="stylesheet" href="{% static 'css/tea_dashboard.css' %}" />
+
+    <script>
+      window.currentTeacherEmail = "{{ teacher_email }}"; <!-- هنا يجب تعيين البريد -->
+    </script>
+
+    <script>
+      console.log(
+        "📧 currentTeacherEmail عند بداية الصفحة:",
+        window.currentTeacherEmail
+      );
+      if (!window.currentTeacherEmail) {
+        alert("❌ البريد الإلكتروني غير معرف! تأكد من تعيينه في القالب.");
+      }
+    </script>
+  </head>
+
+  <body data-page-group="group1">
+    <div class="header dashboard-header">
+      <button id="menu-btn" class="btn">☰</button>
+
+      <div class="header-center">
+        <h1>
+          <i class="fas fa-chalkboard-teacher"></i>
+          <span data-translate="440">لوحة تحكم الأستاذ</span>
+        </h1>
+      </div>
+
+      <div class="header-left">
+        <img
+          id="profile-image-header"
+          src="{{ profile_image }}"
+          alt="Profile Image"
+          style="width: 50px; height: 50px; border-radius: 50%; cursor: pointer"
+          onclick="toggleProfileMenu(event)"
+        />
+      </div>
+    </div>
+
+    <section class="main-section" data-email="{{ email }}">
+      <div class="buttons-container">
+        <a href="#" id="uploadButton" class="btn">
+          <i class="fas fa-upload"></i>
+          <span data-translate="441">مشاركة الدرس</span>
+        </a>
+
+        <a href="#" id="openContactModal" class="btn">
+          <i class="fas fa-upload"></i>
+          <span data-translate="538">التواصل</span>
+        </a>
+
+        <a href="{% url 'student' %}" class="btn">
+          <i class="fas fa-chart-bar"></i>
+          <span data-translate="442">إدخال النقط</span>
+        </a>
+
+        <a href="#" id="viewFilesButton" class="btn">
+          <i class="fas fa-folder-open"></i>
+          <span data-translate="478">الملفات المرفوعة</span>
+        </a>
+
+        <a href="{% url 'coun_teacher' %}" class="btn">
+          <i class="fas fa-bullhorn"></i>
+          <span data-translate="539">فضاء الأستاذ</span>
+        </a>
+
+        <a href="{% url 'control_teacher' %}" class="btn">
+          <i class="fas fa-user"></i>
+          <span data-translate="246">لوحة التحكم</span>
+        </a>
+
+        <a href="{% url 'post_professors_ads' %}" class="btn">
+          <i class="fas fa-user"></i>
+          <span data-translate="246">إعلانات</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="profile-container" id="profile-container">
+      <div class="loading" id="loading" data-translate="540">
+        جاري التحميل...
+      </div>
+
+      <div class="profile-image-wrapper" onclick="openFileInput()">
+        <img
+          id="profile-image"
+          class="profile-image"
+          src="{{ profile_image }}"
+          alt="Profile Image"
+        />
+        <div class="camera-icon"><i class=""></i></div>
+      </div>
+
+      <!-- نموذج رفع الصورة -->
+
+      <form
+        id="upload-form"
+        method="POST"
+        enctype="multipart/form-data"
+        style="display: none"
+        onsubmit="event.preventDefault();"
+      >
+        <input type="file" id="file-input" name="image" accept="image/*" />
+      </form>
+
+      <div class="suggested-images">
+        <img
+          src="/static/images/image_account/4.png"
+          alt="صورة مقترحة 1"
+          onclick="selectSuggestedImage(this.src)"
+        />
+        <img
+          src="/static/images/image_account/4.png"
+          alt="صورة مقترحة 2"
+          onclick="selectSuggestedImage(this.src)"
+        />
+        <img
+          src="/static/images/image_account/4.png"
+          alt="صورة مقترحة 3"
+          onclick="selectSuggestedImage(this.src)"
+        />
+      </div>
+      <button class="more-button" onclick="openModal()">
+        <i class="fas fa-ellipsis-h"></i>
+      </button>
+      <button
+        class="info-button"
+        onclick="location.href='{% url 'teacher_account' %}'"
+      >
+        <i class="fas fa-user"></i>
+        <span data-translate="541">المعلومات الشخصية</span>
+      </button>
+
+      <button class="info-button" onclick="goToPassword()">
+        <i class="fas fa-lock"></i>
+        <span data-translate="542">تغيير كلمة المرور</span>
+      </button>
+
+      <div class="modal" id="suggestedModal">
+        <div class="modal-close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </div>
+        <div class="modal-content">
+          <div class="modal-images">
+            <img
+              src="/static/images/icon/1.png"
+              alt="صورة 1"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/2.png"
+              alt="صورة 2"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/3.png"
+              alt="صورة 3"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/4.png"
+              alt="صورة 4"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/5.png"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/6.gif"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/7.png"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/8.gif"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/9.png"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+
+            <img
+              src="/static/images/icon/11.gif"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/12.png"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+            <img
+              src="/static/images/icon/13.png"
+              alt="صورة 5"
+              onclick="selectSuggestedImage(this.src)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="fileUploadModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <h3 data-translate="443">تحميل الملفات</h3>
+
+        <div id="confirmationMessage" class="confirmation-message">
+          <p data-translate="459">لقد تم إضافة الملف إلى فضاء الطالب!</p>
+        </div>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+          <select
+            id="lessonsSelect"
+            name="publication_type"
+            class="form-control"
+            required
+          >
+            <option value="" disabled selected>إختر نوع النشر</option>
+            <option value="Leçons">📘 الدروس</option>
+            <option value="Résumé">📝 الملخصات</option>
+            <option value="Présentation">📊 العروض التقديمية</option>
+            <option value="Modèles_examen">📄 نماذج إمتحانات</option>
+            <option value="Cartes">🗺️ الخرائط</option>
+            <option value="critique">📚 المراجع</option>
+            <option value="Articles">📰 مقالات علمية</option>
+            <option value="Livres">📖 كتب</option>
+            <option value="Projets">🛠️ مشاريع تطبيقية</option>
+            <option value="Conférences">🎙️ محاضرات وندوات</option>
+            <option value="Thèses">📑 أطروحات / مذكرات</option>
+            <option value="QCM">🧾 أسئلة متعددة الاختيارات (QCM)</option>
+            <option value="Glossaire">📘 معجم مصطلحات</option>
+          </select>
+
+          <!-- اختيار الفصل -->
+          <select id="semesterSelect" class="form-control" required>
+            <option value="" disabled selected data-translate="548">
+              اختر الفصل
+            </option>
+            <option value="S1">الفصل الأول</option>
+            <option value="S2">الفصل الثاني</option>
+            <option value="S3">الفصل الثالث</option>
+            <option value="S4">الفصل الرابع</option>
+            <option value="SB5">الفصل الخامس - بيئة</option>
+            <option value="SB6">الفصل السادس - بيئة</option>
+            <option value="ST5">الفصل الخامس - تهيئة</option>
+            <option value="ST6">الفصل السادس - تهيئة</option>
+          </select>
+
+          <!-- عنوان الملف -->
+          <input
+            type="text"
+            name="filename"
+            id="filenameInput"
+            class="form-control mt-2"
+            placeholder="أدخل عنوان الملف"
+            data-translate="445"
+            required
+          />
+
+          <!-- خانة اختيار الملف مخفية -->
+          <input
+            type="file"
+            name="file"
+            id="fileInput"
+            class="form-control mt-2"
+            style="display: none"
+            required
+          />
+
+          <!-- خانة نص تظهر للمستخدم وتفتح مدير الملفات عند النقر -->
+          <input
+            type="text"
+            id="openFileUploadInput"
+            placeholder="اضغط هنا لمشاركة الدرس"
+            readonly
+            style="
+              cursor: pointer;
+              padding: 12px 15px;
+              width: 300px;
+              border: 2px solid #007bff;
+              border-radius: 6px;
+              font-size: 16px;
+              color: #333;
+              background-color: #f8f9fa;
+              transition: border-color 0.3s ease;
+            "
+            title="انقر لاختيار ملف"
+          />
+
+          <!-- زر التحميل -->
+          <button
+            type="submit"
+            class="btn btn-success mt-3"
+            data-translate="446"
+          >
+            تحميل الملف
+          </button>
+        </form>
+
+        <button
+          class="btn btn-secondary mt-3"
+          id="closeModalButton"
+          data-translate="447"
+        >
+          إغلاق
+        </button>
+      </div>
+    </div>
+
+    <div id="fileModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <h3
+          style="text-align: center; margin-bottom: 20px"
+          data-translate="545"
+        >
+          📁 ملفات المادة
+        </h3>
+        <div
+          id="fileList"
+          class="d-flex flex-wrap justify-content-center"
+        ></div>
+        <div style="text-align: center">
+          <button
+            data-translate="447"
+            class="btn"
+            onclick="document.getElementById('fileModal').style.display='none'"
+          >
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="subjectModal" class="modal">
+      <div class="modal-content">
+        <h3 data-translate="546">📂 اختر المجلد</h3>
+        <div id="subjectList"></div>
+        <!-- تم إضافة هذا العنصر -->
+        <button
+          data-translate="447"
+          class="btn btn-secondary mt-3"
+          onclick="document.getElementById('subjectModal').style.display='none'"
+        >
+          إغلاق
+        </button>
+      </div>
+    </div>
+    <div id="publicationTypeModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <h3 data-translate="999">📂 اختر نوع النشر</h3>
+        <div
+          id="publicationTypeList"
+          class="d-flex flex-wrap justify-content-center"
+        ></div>
+        <div style="text-align: center">
+          <button
+            class="btn btn-secondary mt-3"
+            onclick="document.getElementById('publicationTypeModal').style.display='none'"
+            data-translate="447"
+          >
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="contactTypeModal" class="modal" style="display: none">
+      <div class="modal-content text-center">
+        <h3><i class="fas fa-envelope-open-text"></i> اختر نوع التواصل</h3>
+        <div class="d-flex flex-column gap-2 mt-3">
+          <a
+            href="{% url 'communicate_students' %}"
+            class="btn btn-outline-primary"
+          >
+            <i class="fas fa-user-graduate me-2"></i> التواصل مع الطلبة
+          </a>
+          <a
+            href="{% url 'communicate_professors' %}"
+            class="btn btn-outline-success"
+          >
+            <i class="fas fa-chalkboard-teacher me-2"></i> التواصل مع الأساتذة
+          </a>
+          <a
+            href="{% url 'communicate_admin' %}"
+            class="btn btn-outline-warning"
+          >
+            <i class="fas fa-building me-2"></i> تواصل مع إداري
+          </a>
+        </div>
+        <button
+          class="btn btn-secondary mt-3"
+          onclick="document.getElementById('contactTypeModal').style.display='none'"
+        >
+          <i class="fas fa-times"></i> إغلاق
+        </button>
+      </div>
+    </div>
+
+    <!-- التعديلات المضافة القائمة -->
+
+    <div id="sidebar" class="sidebar">
+      <button id="close-btn" class="close-btn">&times;</button>
+      <a href="#" id="settings-btn" class="menu-item"
+        ><i class="fas fa-cog"></i>
+        <span data-translate="480">الإعدادات</span>
+      </a>
+      <a href="#" id="about-btn" class="menu-item"
+        ><i class="fas fa-info-circle"></i>
+        <span data-translate="481">حول</span>
+      </a>
+      <a href="#" id="report-issue-btn" class="menu-item"
+        ><i class="fas fa-exclamation-circle"></i>
+        <span data-translate="482">الإبلاغ عن مشكلة</span>
+      </a>
+    </div>
+
+    <div id="settings-menu" class="sub-menu">
+      <button id="back-btn" class="close-btn">&larr;</button>
+      <a href="#" id="background-btn" class="menu-item"
+        ><i class="fas fa-image"></i>
+        <span data-translate="483">الخلفية</span>
+      </a>
+      <a href="#" id="language-btn" class="menu-item"
+        ><i class="fas fa-language"></i>
+        <span data-translate="484">اللغة</span>
+      </a>
+      <a href="#" id="font-size-btn" class="menu-item"
+        ><i class="fas fa-text-height"></i>
+        <span data-translate="485">حجم الخط</span>
+      </a>
+      <a href="#" id="font-style-btn" class="menu-item"
+        ><i class="fas fa-font"></i>
+        <span data-translate="486"> تنسيق الخط</span>
+      </a>
+      <a href="#" id="font-style-btns" class="menu-item"
+        ><i class="fas fa-font"></i>
+        <span data-translate="487">إعادة التعيين</span>
+      </a>
+    </div>
+
+    <div id="background-settings" class="background-settings">
+      <button class="close-popup" id="close-background-popup">&times;</button>
+      <h3 data-translate="488">الخلفيات الرئيسية</h3>
+      <button
+        data-translate="490"
+        class="color-btn white"
+        onclick="changeMainBackground('white')"
+      >
+        أبيض
+      </button>
+      <button
+        data-translate="491"
+        class="color-btn black"
+        onclick="changeMainBackground('black')"
+      >
+        أسود
+      </button>
+
+      <h3 data-translate="489">الخلفيات الثانوية</h3>
+      <button
+        data-translate="492"
+        class="color-btn blue"
+        onclick="changeSecondaryBackground('lightblue')"
+      >
+        أزرق مفتوح
+      </button>
+      <button
+        data-translate="493"
+        class="color-btn green"
+        onclick="changeSecondaryBackground('lightgreen')"
+      >
+        أخضر مفتوح
+      </button>
+      <button
+        data-translate="494"
+        class="color-btn pink"
+        onclick="changeSecondaryBackground('rgb(255, 39, 112)')"
+      >
+        وردي
+      </button>
+    </div>
+
+    <div id="language-settings" class="language-settings">
+      <h3 data-translate="495">اختر اللغة</h3>
+      <button class="close-popup" id="close-language-popup">&times;</button>
+      <button
+        class="lang-btn"
+        onclick="changeLanguage('ar')"
+        data-translate="472"
+      >
+        العربية
+      </button>
+      <button
+        class="lang-btn"
+        onclick="changeLanguage('en')"
+        data-translate="473"
+      >
+        English
+      </button>
+      <button
+        class="lang-btn"
+        onclick="changeLanguage('fr')"
+        data-translate="474"
+      >
+        Français
+      </button>
+    </div>
+
+    <!-- قائمة الإعدادات الخاصة بحجم الخط -->
+    <div id="font-size-settings" class="background-settings">
+      <h3 data-translate="485">حجم الخط</h3>
+      <button class="close-popup" id="close-size-popup">&times;</button>
+      <button
+        data-translate="497"
+        class="color-btn"
+        onclick="changeFontSize('small')"
+      >
+        صغير
+      </button>
+      <button
+        data-translate="498"
+        class="color-btn"
+        onclick="changeFontSize('medium')"
+      >
+        متوسط
+      </button>
+      <button
+        data-translate="499"
+        class="color-btn"
+        onclick="changeFontSize('large')"
+      >
+        كبير
+      </button>
+    </div>
+
+    <!-- قائمة الإعدادات الخاصة بتنسيق الخط -->
+    <div id="font-style-settings" class="background-settings">
+      <h3 data-translate="500">تنسيق الخط</h3>
+      <button class="close-popup" id="close-style-popup">&times;</button>
+      <button
+        data-translate="501"
+        class="color-btn"
+        onclick="changeFontStyle('serif')"
+      >
+        خط سيريف
+      </button>
+      <button
+        data-translate="502"
+        class="color-btn"
+        onclick="changeFontStyle('sans-serif')"
+      >
+        خط سانس سيريف
+      </button>
+      <button
+        data-translate="503"
+        class="color-btn"
+        onclick="changeFontStyle('monospace')"
+      >
+        خط مونو
+      </button>
+    </div>
+
+    <!-- نافذة "حول" -->
+    <div id="about-popup" class="popup">
+      <div class="popup-content">
+        <button class="close-popup" id="close-about-popup">&times;</button>
+        <h3 data-translate="504">حول الموقع</h3>
+        <p data-translate="505">
+          .موقع إلكتروني يقدم خدمات تعليمية وأكاديمية لطلاب الكلية
+        </p>
+      </div>
+    </div>
+
+    <!-- نافذة "الإبلاغ عن مشكلة" -->
+    <div id="report-popup" class="popup">
+      <div class="popup-content">
+        <button class="close-popup" id="close-report-popup">&times;</button>
+        <h3 data-translate="482">الإبلاغ عن مشكلة</h3>
+        <textarea
+          data-translate="547"
+          placeholder="اكتب مشكلتك هنا..."
+        ></textarea>
+        <button data-translate="401" id="send-issue-btn">إرسال</button>
+      </div>
+    </div>
+
+    <!-- نافذة منبثقة لوسائل التواصل الاجتماعي -->
+    <div id="contact-popup" class="contact-popup">
+      <div class="popup-content">
+        <button class="close-popup" id="close-contact-popup">&times;</button>
+        <h3 data-translate="509">للتواصل معنا</h3>
+        <a href="https://wa.me/1234567890" class="contact-item" target="_blank"
+          ><i class="fab fa-whatsapp"></i> WhatsApp</a
+        >
+        <a href="mailto:email@example.com" class="contact-item" target="_blank"
+          ><i class="fas fa-envelope"></i> Emai</a
+        >
+        <a href="https://t.me/username" class="contact-item" target="_blank"
+          ><i class="fab fa-telegram-plane"></i> Telegram</a
+        >
+        <a
+          href="https://www.instagram.com/username"
+          class="contact-item"
+          target="_blank"
+          ><i class="fab fa-instagram"></i> Instagram</a
+        >
+        <a href="fax:+123456789" class="contact-item" target="_blank"
+          ><i class="fas fa-fax"></i> Fax</a
+        >
+      </div>
+    </div>
+
+    <footer>
+      <p data-translate="511">
+        &copy; 2025 كلية الجغرافيا. جميع الحقوق محفوظة.
+        <a href="#" data-translate="535">الشروط والأحكام</a>
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const openContactModal = document.getElementById("openContactModal");
+        const contactTypeModal = document.getElementById("contactTypeModal");
+
+        if (openContactModal) {
+          openContactModal.addEventListener("click", function (e) {
+            e.preventDefault();
+            contactTypeModal.style.display = "block";
+          });
+        }
+      });
+    </script>
+
+    <script>
+      const fileInput = document.getElementById("fileInput");
+      const openFileUploadInput = document.getElementById(
+        "openFileUploadInput"
+      );
+      const modal = document.getElementById("fileUploadModal");
+      const closeModalButton = document.getElementById("closeModalButton");
+
+      // عند النقر على خانة النص تفتح نافذة اختيار الملف
+      openFileUploadInput.addEventListener("click", () => {
+        fileInput.click();
+      });
+
+      // عند اختيار ملف، نعرض اسمه في خانة النص
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) {
+          openFileUploadInput.value = fileInput.files[0].name;
+          // افتح المودال للتحميل بعد اختيار الملف مباشرة
+          modal.style.display = "block";
+        }
+      });
+
+      // زر إغلاق المودال
+      closeModalButton.addEventListener("click", () => {
+        modal.style.display = "none";
+        // إعادة تعيين خانة النص وملف الإدخال عند الإغلاق إذا تريد
+        openFileUploadInput.value = "";
+        fileInput.value = "";
+      });
+    </script>
+
+    <script src="{% static 'js/tea_dashboard.js' %}" defer></script>
+    <script src="{% static 'js/file-management.js' %}" defer></script>
+    <script src="{% static 'js/ui-settings.js' %}" defer></script>
+  </body>
+</html>

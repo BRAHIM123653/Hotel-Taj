@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>إضافة إداري جديد</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background: #f0f2f5;
+        padding: 40px;
+      }
+      .form-container {
+        background: white;
+        max-width: 900px;
+        margin: auto;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      }
+      .form-container h2 {
+        margin-bottom: 30px;
+        text-align: center;
+        color: #333;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        font-weight: bold;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 17px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>📋 إدخال بيانات إداري</h2>
+      {% if success %}
+      <div
+        style="
+          background-color: #d4edda;
+          color: #155724;
+          padding: 10px;
+          margin-bottom: 15px;
+          border-radius: 5px;
+        "
+      >
+        ✅ تم حفظ بيانات الإداري بنجاح!
+      </div>
+      {% endif %} {% if error %}
+      <div
+        style="
+          background-color: #f8d7da;
+          color: #721c24;
+          padding: 10px;
+          margin-bottom: 15px;
+          border-radius: 5px;
+        "
+      >
+        {{ error }}
+      </div>
+      {% endif %} {% if error %}
+      <p style="color: red; font-weight: bold">{{ error }}</p>
+      {% endif %} {% if success %}
+      <p style="color: green; font-weight: bold">✔ تم إضافة الإداري بنجاح.</p>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %} {% for field in form %}
+        <div class="form-group">
+          {{ field.label_tag }} {{ field }} {% if field.errors %}
+          <div style="color: red">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit">➕ حفظ الإداري</button>
+        <a href="{% url 'show_admins' %}">
+          <button
+            type="button"
+            style="background-color: #28a745; margin-top: 10px"
+          >
+            👁️ عرض الإداريين
+          </button>
+        </a>
+      </form>
+    </div>
+  </body>
+</html>

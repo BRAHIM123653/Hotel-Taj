@@ -1,0 +1,301 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>إضافة أستاذ جديد</title>
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background: #f0f2f5;
+        padding: 40px;
+      }
+      .form-container {
+        background: white;
+        max-width: 900px;
+        margin: auto;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      label {
+        font-weight: bold;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        box-sizing: border-box;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        color: white;
+        font-size: 17px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      .success-message {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+      .error-message {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>➕ إدخال بيانات أستاذ</h2>
+
+      {% if success %}
+      <div
+        style="
+          background: #d4edda;
+          color: #155724;
+          padding: 10px;
+          margin-bottom: 15px;
+          border-radius: 5px;
+        "
+      >
+        ✔ تم حفظ بيانات الأستاذ ومعلومات تدريسه بنجاح
+      </div>
+      {% endif %} {% if error %}
+      <div
+        style="
+          background: #f8d7da;
+          color: #721c24;
+          padding: 10px;
+          margin-bottom: 15px;
+          border-radius: 5px;
+        "
+      >
+        ❌ {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <h4>🧑‍🏫 معلومات الأستاذ</h4>
+        {% for field in teacher_form %}
+        <div class="form-group" id="group_{{ field.name }}">
+          {{ field.label_tag }} {{ field }} {% if field.errors %}
+          <div style="color: red">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+
+        <h4>📚 معلومات التدريس</h4>
+        {% for field in teaching_form %}
+        <div class="form-group" id="group_{{ field.name }}">
+          {{ field.label_tag }} {{ field }} {% if field.errors %}
+          <div style="color: red">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">✔ حفظ</button>
+      </form>
+
+      <div style="margin-top: 30px; text-align: center">
+        <a
+          href="{% url 'show_teachers' %}"
+          target="_blank"
+          style="
+            background-color: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+          "
+        >
+          👨‍🏫 عرض الأساتذة
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const semesterField = document.getElementById("id_semester");
+        const subjectField = document.getElementById("id_subject");
+        const subjectCodeField = document.getElementById("id_subject_code");
+
+        const semesterSubjects = {
+          S1: [
+            {
+              key: "general_geomorphology",
+              name: "جيومورفولوجيا عامة",
+              code: "GEO101",
+            },
+            {
+              key: "map_analysis",
+              name: "قراءة وتحليل الخرائط الطبوغرافية",
+              code: "TOP102",
+            },
+            {
+              key: "intro_sociology",
+              name: "مدخل إلى علم الاجتماع",
+              code: "SOC103",
+            },
+            {
+              key: "medieval_morocco_history",
+              name: "مدخل لدراسة تاريخ المغرب الوسيط",
+              code: "HIS104",
+            },
+            {
+              key: "population_geography",
+              name: "جغرافية السكان والديموغرافيا",
+              code: "DEM105",
+            },
+            {
+              key: "english_language",
+              name: "اللغة الانجليزية",
+              code: "ENG106",
+            },
+            { key: "french_language", name: "اللغة الفرنسية", code: "FRA107" },
+            {
+              key: "life_skills",
+              name: "المهارات الحياتية والذاتية",
+              code: "LIF108",
+            },
+          ],
+          S2: [
+            { key: "climate", name: "المناخ", code: "CLM201" },
+            {
+              key: "modern_sociology",
+              name: "الاتجاهات الكلاسيكية الحديثة",
+              code: "AKH202",
+            },
+            {
+              key: "morocco_geography",
+              name: "جغرافية المغرب العامة",
+              code: "JMA203",
+            },
+            { key: "rural_geography", name: "جغرافية الأرياف", code: "JAR204" },
+            {
+              key: "modern_morocco_history",
+              name: "تاريخ المغرب المعاصر",
+              code: "DTM205",
+            },
+            { key: "digital_skills", name: "المهارات الرقمية", code: "MHR206" },
+            { key: "french_language", name: "اللغة الفرنسية", code: "FRN207" },
+            {
+              key: "english_language",
+              name: "اللغة الإنجليزية",
+              code: "ENG208",
+            },
+          ],
+          // أضف باقي الفصول حسب الحاجة...
+        };
+
+        function fillSubjects(subjectList) {
+          subjectField.innerHTML = "";
+          subjectField.disabled = false;
+          subjectField.add(new Option("اختر المادة", ""));
+
+          subjectList.forEach((subj) => {
+            subjectField.add(new Option(subj.name, subj.key));
+          });
+
+          subjectCodeField.value = "";
+        }
+
+        function updateSubjectCode(subjectList) {
+          const selectedKey = subjectField.value;
+          const subject = subjectList.find((s) => s.key === selectedKey);
+          subjectCodeField.value = subject ? subject.code : "";
+        }
+
+        // الدالة التي تجمع كل التحديثات المطلوبة عند تغيير الفصل أو المادة
+        function updateSubjects() {
+          const selectedSemester = semesterField.value;
+          if (semesterSubjects[selectedSemester]) {
+            fillSubjects(semesterSubjects[selectedSemester]);
+            // إذا كان هناك مادة محددة مسبقًا اختارها
+            const preSelectedSubject =
+              subjectField.getAttribute("data-selected");
+            if (preSelectedSubject) {
+              subjectField.value = preSelectedSubject;
+              updateSubjectCode(semesterSubjects[selectedSemester]);
+            } else {
+              subjectCodeField.value = "";
+            }
+          } else {
+            subjectField.innerHTML = '<option value="">اختر المادة</option>';
+            subjectField.disabled = true;
+            subjectCodeField.value = "";
+            subjectCodeField.disabled = true;
+          }
+        }
+
+        semesterField.addEventListener("change", () => {
+          updateSubjects();
+        });
+
+        subjectField.addEventListener("change", () => {
+          const selectedSemester = semesterField.value;
+          if (semesterSubjects[selectedSemester]) {
+            updateSubjectCode(semesterSubjects[selectedSemester]);
+          } else {
+            subjectCodeField.value = "";
+          }
+        });
+
+        // تفعيل التحديث عند تحميل الصفحة
+        updateSubjects();
+
+        // *** كود إنشاء معرف المستخدم، غير مرتبط بالمشكلة هنا ***
+        const firstNameField =
+          document.getElementById("id_first_name") ||
+          document.getElementById("id_name");
+        const empNumberField = document.getElementById("id_employee_number");
+        const userIdField = document.getElementById("id_professor_ID");
+
+        function updateUserId() {
+          const name = firstNameField?.value.trim().split(" ")[0] || "";
+          const empNumber = empNumberField?.value.trim();
+          const lastThree = empNumber ? empNumber.slice(-3) : "";
+          if (name && lastThree) {
+            userIdField.value = name.toLowerCase() + lastThree;
+          }
+        }
+
+        [firstNameField, empNumberField].forEach((field) => {
+          if (field) {
+            field.addEventListener("input", updateUserId);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>📋 قائمة الطلاب</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background: #f0f2f5;
+        padding: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+      }
+      th {
+        background-color: #007bff;
+        color: white;
+      }
+      tr:hover {
+        background-color: #f1f1f1;
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      a.back-button {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+      a.back-button:hover {
+        background-color: #0056b3;
+      }
+      .more-btn {
+        cursor: pointer;
+        font-size: 20px;
+        color: #007bff;
+        border: none;
+        background: none;
+      }
+      .details-row {
+        display: none;
+        background-color: #fafafa;
+      }
+      .details-row td {
+        text-align: right;
+        padding: 15px 20px;
+        border-top: none;
+        font-size: 13px;
+      }
+      .action-btn {
+        padding: 5px 12px;
+        margin: 0 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+      }
+      .edit-btn {
+        background-color: #28a745;
+      }
+      .delete-btn {
+        background-color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>👨‍🎓 قائمة الطلاب</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>📌 رقم الطالب</th>
+          <th>📛 الاسم</th>
+          <th>📇 كود مسار</th>
+          <th>🆔 رقم البطاقة</th>
+          <th>🗓️ السنة</th>
+          <th>📚 المادة</th>
+          <th>💯 النقاط</th>
+          <th>💯 الملاحضة</th>
+          <th>📘 الفصل</th>
+          <th>🔧 المزيد</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in students %}
+        <tr>
+          <td>{{ student.student_number }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.code_massar }}</td>
+          <td>{{ student.id_card }}</td>
+          <td>{{ student.academic_year }}</td>
+          <td>{{ student.subject_id }}</td>
+          <td>{{ student.points }}</td>
+          <td>{{ student.grade_type }}</td>
+          <td>{{ student.semester }}</td>
+          <td>
+            <button
+              class="more-btn"
+              onclick="toggleDetails('details-{{ forloop.counter }}')"
+            >
+              ⋮
+            </button>
+          </td>
+        </tr>
+        <tr id="details-{{ forloop.counter }}" class="details-row">
+          <td colspan="10">
+            <strong>رقم الطالب:</strong> {{ student.student_number }}<br />
+            <strong>الاسم:</strong> {{ student.name }}<br />
+            <strong>كود المسار:</strong> {{ student.code_massar }}<br />
+            <strong>رقم البطاقة:</strong> {{ student.id_card }}<br />
+            <strong>الشعبة:</strong> {{ student.semester }}<br />
+            <strong>السنة الدراسية:</strong> {{ student.academic_year }}<br />
+            <strong>المادة:</strong> {{ student.subject_id }}<br />
+            <strong>نقطة الدورة العادية:</strong> {{ student.grade }}<br />
+            <strong>ملاحظة حول نقطة:</strong> {{ student.comments_regular }}<br />
+            <strong>نقطة الدورة الإستدراكية:</strong>
+            {% if student.resit_grade is not None %} {{ student.resit_grade }}
+            {% else %} لا يوجد {% endif %}<br />
+            <strong>ملاحظة حول نقطة:</strong> {{ student.comments_resit}}<br />
+
+            <strong>نقطة النهائية:</strong> {{ student.final_grade }}<br />
+            <strong>الفصل:</strong> {{ student.semester }}<br />
+            <div style="margin-top: 10px">
+              <a
+                href="{% url 'edit_student_from_directory' student.student_number %}"
+              >
+                <button class="action-btn edit-btn">تعديل</button>
+              </a>
+
+              <a
+                href="{% url 'delete_student_grades' student.student_number %}"
+                onclick="return confirm('هل أنت متأكد أنك تريد حذف نتائج هذا الطالب؟');"
+              >
+                <button class="action-btn delete-btn">حذف</button>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="10">لا يوجد طلاب لعرضهم.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <script>
+      function toggleDetails(id) {
+        const row = document.getElementById(id);
+        row.style.display =
+          row.style.display === "table-row" ? "none" : "table-row";
+      }
+    </script>
+  </body>
+</html>

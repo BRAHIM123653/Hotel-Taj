@@ -1,0 +1,253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>تعديل بيانات الإداري</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background: #f0f2f5;
+        padding: 40px;
+      }
+      .form-container {
+        background: white;
+        max-width: 900px;
+        margin: auto;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      }
+      .form-container h2 {
+        margin-bottom: 30px;
+        text-align: center;
+        color: #333;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        font-weight: bold;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 17px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      button:hover {
+        background-color: #1e7e34;
+      }
+      .message {
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+      .message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+      .message.success {
+        background-color: #d4edda;
+        color: #155724;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>
+        ✏️ تعديل بيانات الأستاذ: {{ teacher.name }} {{ teacher.second_name }}
+      </h2>
+
+      {% if messages %} {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %} {% endif %}
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %} {% for field in form %}
+        <div class="form-group">
+          {{ field.label_tag }} {{ field }} {% if field.help_text %}
+          <small style="color: gray">{{ field.help_text }}</small>
+          {% endif %} {% if field.errors %}
+          <div style="color: red">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit">💾 حفظ التعديلات</button>
+      </form>
+
+      <a
+        href="{% url 'show_teachers' %}"
+        style="display: inline-block; margin-top: 15px; color: #007bff"
+      >
+        ⬅️ العودة لقائمة الأساتذة
+      </a>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const semesterField = document.querySelector('select[name="semester"]');
+        const subjectField = document.querySelector('select[name="subject"]');
+        const subjectCodeField = document.querySelector(
+          'select[name="subject_code"]'
+        );
+
+        const subjectData = {
+          S1: {
+            subjects: [
+              ["جيومورفولوجيا عامة", "جيومورفولوجيا عامة"],
+              [
+                "قراءة وتحليل الخرائط الطبوغرافية",
+                "قراءة وتحليل الخرائط الطبوغرافية",
+              ],
+              ["مدخل إلى علم الاجتماع", "مدخل إلى علم الاجتماع"],
+              [
+                "مدخل لدراسة تاريخ المغرب الوسيط",
+                "مدخل لدراسة تاريخ المغرب الوسيط",
+              ],
+              ["جغرافية السكان والديموغرافيا", "جغرافية السكان والديموغرافيا"],
+              ["اللغة الانجليزية", "اللغة الانجليزية"],
+              ["اللغة الفرنسية", "اللغة الفرنسية"],
+              ["المهارات الحياتية والذاتية", "المهارات الحياتية والذاتية"],
+            ],
+            codes: [
+              ["GEO101", "GEO101"],
+              ["TOP102", "TOP102"],
+              ["SOC103", "SOC103"],
+              ["HIS104", "HIS104"],
+              ["DEM105", "DEM105"],
+              ["ENG106", "ENG106"],
+              ["FRA107", "FRA107"],
+              ["LIF108", "LIF108"],
+            ],
+          },
+          S2: {
+            subjects: [
+              ["المناخ", "المناخ"],
+              [
+                "الاتجاهات الكلاسيكية الحديثة في علم الاجتماع",
+                "الاتجاهات الكلاسيكية الحديثة في علم الاجتماع",
+              ],
+              ["جغرافية المغرب العامة", "جغرافية المغرب العامة"],
+              ["جغرافية الأرياف", "جغرافية الأرياف"],
+              [
+                "مدخل لدراسة تاريخ المغرب المعاصر والراهن",
+                "مدخل لدراسة تاريخ المغرب المعاصر والراهن",
+              ],
+              ["المهارات الحياتية والرقمية", "المهارات الحياتية والرقمية"],
+              ["اللغة الفرنسية", "اللغة الفرنسية"],
+              ["اللغة الإنجليزية", "اللغة الإنجليزية"],
+            ],
+            codes: [
+              ["CLM201", "CLM201"],
+              ["AKH202", "AKH202"],
+              ["JMA203", "JMA203"],
+              ["JAR204", "JAR204"],
+              ["DTM205", "DTM205"],
+              ["MHR206", "MHR206"],
+              ["FRN207", "FRN207"],
+              ["ENG208", "ENG208"],
+            ],
+          },
+        };
+
+        function populateFields(
+          semester,
+          selectedSubject = "",
+          selectedCode = ""
+        ) {
+          subjectField.innerHTML = "";
+          subjectCodeField.innerHTML = "";
+
+          const subjects = subjectData[semester]?.subjects || [];
+          const codes = subjectData[semester]?.codes || [];
+
+          subjects.forEach(([value, label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            if (value === selectedSubject) option.selected = true;
+            subjectField.appendChild(option);
+          });
+
+          codes.forEach(([value, label]) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = label;
+            if (value === selectedCode) option.selected = true;
+            subjectCodeField.appendChild(option);
+          });
+
+          // تعيين رمز المادة المتوافق مع المادة المحددة
+          if (selectedSubject) {
+            const index = subjects.findIndex(
+              ([value]) => value === selectedSubject
+            );
+            if (index !== -1 && codes[index]) {
+              subjectCodeField.value = codes[index][0];
+            }
+          }
+        }
+
+        semesterField.addEventListener("change", () => {
+          populateFields(semesterField.value);
+        });
+
+        subjectField.addEventListener("change", () => {
+          const semester = semesterField.value;
+          const selectedSubject = subjectField.value;
+          const subjects = subjectData[semester]?.subjects || [];
+          const codes = subjectData[semester]?.codes || [];
+          const index = subjects.findIndex(
+            ([value]) => value === selectedSubject
+          );
+          if (index !== -1 && codes[index]) {
+            subjectCodeField.value = codes[index][0];
+          }
+        });
+
+        populateFields(
+          semesterField.value,
+          "{{ teacher.subject|escapejs }}",
+          "{{ teacher.subject_code|escapejs }}"
+        );
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // جلب جميع عناصر الرسائل
+        const messages = document.querySelectorAll(".message");
+
+        if (messages.length > 0) {
+          // بعد 4 ثواني، ابدأ بإخفاء الرسائل تدريجياً
+          setTimeout(() => {
+            messages.forEach((msg) => {
+              msg.style.transition = "opacity 1s ease";
+              msg.style.opacity = "0";
+              // بعد انتهاء التلاشي (1 ثانية) أخفي العنصر نهائياً
+              setTimeout(() => {
+                msg.style.display = "none";
+              }, 1000);
+            });
+          }, 4000); // 4000 ملي ثانية = 4 ثواني
+        }
+      });
+    </script>
+  </body>
+</html>
